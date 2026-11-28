@@ -274,6 +274,12 @@
         links: ['GiGi Vegan — plant-based by default for people who eat that way', 'GiGi AI — the photo step could use it on the device later (an idea, not a feature)'],
         href: 'mailto:contact@gigolingo.com?subject=GiGi%20%C3%97%20DaySaver', cta: 'Ask about DaySaver ↗',
       },
+      job: {
+        name: 'GiGi Job', cat: 'Work · from the street into a job · concept', color: 'var(--p-job)',
+        text: 'Housing First keeps people housed; it hardly gets them into work. A small team that works like sales — a pipeline, follow-up, numbers — but sells nothing meets people in day centres and on the street, and works out, one person at a time, which job could fit.',
+        links: ['Day centres and Housing First providers — the places and partners we would work from', 'GiGi Food — a kitchen is one kind of first job we could look at'],
+        href: 'job.html', cta: 'Open GiGi Job →',
+      },
       next: {
         name: 'The next leaf', cat: 'Open · yours?', color: 'var(--text-3)',
         text: 'Building something that makes life better offline? Grow it with us. We bring the ecosystem, the principles and the people.',

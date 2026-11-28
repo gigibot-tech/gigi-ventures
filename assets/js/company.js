@@ -16,10 +16,13 @@
     buttons.forEach((btn) => {
       const team = btn.dataset.filter;
       const n = team === 'all' ? roles.length : roles.filter((r) => r.dataset.team === team).length;
+      const label = document.createElement('span'); // the label sits in its own element, so it is translated whatever the count is
+      label.textContent = btn.textContent;
+      btn.textContent = '';
       const badge = document.createElement('span');
       badge.className = 'c-filters__n';
       badge.textContent = String(n);
-      btn.append(' ', badge); // the space keeps the accessible name "All 8", not "All8"
+      btn.append(label, ' ', badge); // the space keeps the accessible name "All 8", not "All8"
       if (team !== 'all' && n === 0) btn.hidden = true;
     });
 

@@ -6,6 +6,7 @@
 .topic { background: var(--paper); }
 .topic--food { --accent: var(--p-food); --accent-soft: #f9d6c6; }
 .topic--vegan { --accent: var(--p-vegan); --accent-soft: #d3e5d7; }
+.topic--job { --accent: var(--p-job); --accent-soft: #eadccd; }
 
 /* ---------- Sub-page hero ---------- */
 .subhero {
@@ -295,7 +296,7 @@
   font-weight: 600;
 }
 .rung--pick .rung__verdict { border-color: var(--ink); background: var(--ink); color: var(--paper); }
-.rung--pick .rung__num { color: var(--p-food); }
+.rung--pick .rung__num { color: var(--accent, var(--p-food)); }
 
 @media (min-width: 960px) {
   .ladder { grid-template-columns: repeat(5, 1fr); align-items: start; gap: 0 18px; }
@@ -1949,3 +1950,46 @@ a.ddchip:hover { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--dd); }
 .cseg--est .cseg__meat { border-color: var(--ink); background: repeating-linear-gradient(135deg, var(--ink) 0 2px, transparent 2px 4px); }
 .tcheck--est { border-style: dashed; }
 .tcheck--est .tcheck__badge { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--text-2); }
+
+/* ---- GiGi Job ---- */
+.jfacts { display: grid; gap: 14px; }
+@media (min-width: 900px) { .jfacts { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; } }
+.jfact { display: grid; gap: 8px; align-content: start; min-width: 0; padding: 18px 20px; border: 1px solid var(--line-strong); border-radius: var(--r-l); background: var(--card); }
+.jfact__n { margin: 0; font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 700; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.jfact__what { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.3; }
+.jfact__note { margin: 0; font-size: .86rem; line-height: 1.45; color: var(--text-2); }
+.jfact__src { margin: 0; font-family: var(--f-mono); font-size: .68rem; line-height: 1.5; color: var(--text-2); }
+.jfact__src a { color: inherit; text-underline-offset: 3px; }
+.jfact__bar { box-sizing: border-box; display: block; width: calc(var(--w) * 1%); min-width: 6px; height: 12px; border-radius: 4px; background: var(--accent); }
+.jfact__bar--work { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--card)); }
+.jfacts__key { margin: 10px 0 0; font-size: .84rem; line-height: 1.45; color: var(--text-2); }
+.jtwo { display: grid; gap: 14px; margin-top: 22px; }
+@media (min-width: 900px) { .jtwo { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+.jcase,
+.jopen { display: grid; gap: 10px; align-content: start; min-width: 0; padding: 18px 20px; border: 1px solid var(--line-strong); border-radius: var(--r-l); background: var(--card); }
+.jcase__h { font-size: 1.15rem; font-weight: 800; line-height: 1.2; letter-spacing: -.02em; }
+.jcase p,
+.jopen p { margin: 0; font-size: .92rem; line-height: 1.5; }
+.jnote { display: grid; gap: 6px; max-width: 70ch; margin-top: 22px; padding: 14px 18px; border: 2px dashed var(--text-2); border-radius: var(--r-l); }
+.jnote p { margin: 0; font-size: .95rem; line-height: 1.5; }
+.jpath__src { margin-top: 12px; }
+.jcities { display: grid; gap: 14px; }
+@media (min-width: 720px) { .jcities { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+@media (min-width: 1100px) { .jcities { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.jcity { display: grid; gap: 10px; align-content: start; min-width: 0; padding: 18px 20px; border: 1px solid var(--line-strong); border-radius: var(--r-l); background: var(--card); }
+.jcity__name { font-size: 1.25rem; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+.jcity__list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.jcity__list li { padding-left: 14px; border-left: 3px solid var(--accent); font-size: .9rem; line-height: 1.4; color: var(--text-2); }
+.jcity__list strong { color: var(--text); }
+.jcity--hf { border: 2px dotted var(--text-3); }
+.jcity--hf p { margin: 0; font-size: .92rem; line-height: 1.5; }
+.jsum { display: grid; gap: 14px; }
+@media (min-width: 900px) { .jsum { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; } }
+.jscen { display: grid; gap: 10px; align-content: start; padding: 18px 20px; border: 2px dashed var(--text-2); border-radius: var(--r-l); background: var(--card); }
+.jscen__line { margin: 0; font-size: 1rem; line-height: 1.5; }
+.jscen__line strong { font-weight: 800; }
+.jscen__caveat { margin: 0; font-size: .86rem; line-height: 1.45; color: var(--text-2); }
+.jsum + .ask { margin-top: 22px; }
+.jcase p.jfact__src,
+.jcity p.jfact__src,
+.jscen p.jfact__src { font-size: .68rem; line-height: 1.5; }

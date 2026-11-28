@@ -371,6 +371,8 @@
 .leaf__icon--net path { fill: none; stroke: #ffffff; stroke-width: 2.5; stroke-linejoin: round; pointer-events: none; }
 .leaf--next .leaf__disc { fill: var(--card); stroke: var(--text-3); stroke-width: 2; stroke-dasharray: 3 6; }
 .leaf__name--next { fill: var(--text-2); }
+/* German “Nächstes Blatt” is longer: keep it clear of the 4some leaf. */
+html[lang="de"] .leaf__name--next { font-size: 12px; }
 .leaf__hit { fill: transparent; }
 
 /* Leaf chips: legend + controls (and the only labels on small screens) */

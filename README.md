@@ -8,7 +8,8 @@ Five pages, no build step, no framework, no cookies, no trackers. Fonts come fro
 | `company.html` — **Company** | A conventional company site: portfolio in three groups (food and health included), how we work, **future roles\*** (9, with filters), partners & investors, contact. |
 | `food.html` — **GiGi Food** | An idea that starts with a €500 grain cooker: basic meals as infrastructure — the idea (“Start with the €500 cooker. Not the €250,000 robot.”), the automation ladder, economics, why every bowl is vegan (links to GiGi Vegan), a 365-day pilot plan and the ask. |
 | `vegan.html` — **GiGi Vegan** | **A Total food:** one card per level (World · Europe · Germany) — the total food on top with a check (do waste and consumption add up to all there is? yes for the world inside UNEP’s scope, no for Europe and Germany), then **A.1** waste | **A.2** consumption side by side with the meat directly under each (the other-year version of a number is one slim line inside its box). **B Waste:** one section with one switch, *weight | animal lives*: per level, where along the chain it is lost, what is known and what is a gap, and one foldable drill-down per row (by country, sector, product, species, the two Germany paths). **C Consumption:** what the eaten meat is made of, Europe from supply to plate. Then three anchors (**D**). Numbers that drill down are underlined in the colour of where they go — coral = waste by weight, blue = waste in animal lives, green = consumption — and every row has a “Drill down” line naming the same destinations in words. Numbers that differ between places carry a Roman-numeral mark (≠i) that points to “When a number changes”. |
-| `levers.html` — **Two levers: projection** | A page of its own for the two levers: it starts from **the goals** (ProVeg, the Albert Schweitzer Foundation, the UN, the EU — one row per lever), then **the explainer** (where each lever cuts, how, what it reaches, a Germany example; GiGi Vegan only links to it), then “how far can each lever go?”: **the total system** (per region one bar, consumed + wasted, meat weight then animal lives; lever A acts on the whole bar, lever B on the wasted part; details, sources and links folded under each bar), the reach charts (grouped bars, both levers together), what that means in Germany, a **yearly projection** you can steer (region, goal presets, two sliders per lever, per year or cumulative), and the goals of ProVeg, the Albert Schweitzer Foundation, UN SDG 12.3 and the EU 2030 law read in animal lives, each with a caveat. |
+| `levers.html` — **Two levers: projection** | A page of its own for the two levers: it starts from **the goals** (ProVeg, the Albert Schweitzer Foundation, the UN, the EU — one row per lever), then **the explainer** (where each lever cuts, how, what it reaches, a Germany example; GiGi Vegan only links to it), then “how far can each lever go?”: **the total system** (per region one bar, consumed + wasted, meat weight then animal lives; lever A acts on the whole bar, lever B on the wasted part; details, sources and links folded under each bar), the reach charts (grouped bars, both levers together), what that means in Germany, a **yearly projection** you can steer (region, goal presets, two sliders per lever, per year or cumulative), and the goals of ProVeg, the Albert Schweitzer Foundation, UN SDG 12.3 and the EU 2030 law read in animal lives, each with a caveat. It ends with **a tracker of the EU Protein Plan** (section 06): how firm the Plan is (a measurable target for animal feed, only options for food), and the nine files and gaps around it on a four-stage board, with a tally, the source and the date it was last read. |
+| `job.html` — **GiGi Job** | A concept page: *from the street into a job*. A small team that works like a sales team (pipeline, follow-up, numbers) but sells nothing. Five sections: **the gap** (531,601 homeless people in Germany; Housing First Berlin keeps 97.3% housed but only 13.1% are in work), **the path** (five steps, each marked measured / not measured — no study times the whole way), **the team** (what a member does, who we would hire, rules we would start with), **cities** (day centres and street-work teams in Berlin, Hamburg, München, Köln, Frankfurt, taken from the official lists), **the sum** (IAB cost of unemployment, and a clearly labelled scenario: 12 more jobs per 100 people × up to €27,000). Static HTML, numbered sources `[1]`–`[8]` with links to the originals. |
 
 The header switch flips **Concept | Company** on the main pages and **GiGi Food | GiGi Vegan** on the two concept pages.
 
@@ -24,7 +25,7 @@ Then open http://localhost:4321. Opening the HTML files straight from Finder wor
 
 ```
 gigi-ventures/
-├── index.html · company.html · food.html · vegan.html · levers.html
+├── index.html · company.html · food.html · vegan.html · levers.html · job.html
 ├── netlify.toml · CHANGELOG.md
 ├── assets/
 │   ├── img/gigi-logo.png   the GiGi wordmark (transparent PNG, trimmed, 960 px wide): header logo on every page + the big footer mark on the concept page
@@ -42,7 +43,7 @@ gigi-ventures/
 │   ├── js/shared.js        header colour per section, mobile menu, reveal on scroll
 │   ├── js/i18n.js          EN ⇄ DE: picks the language, loads the German dictionaries, translates the page (and later renders) in place
 │   ├── i18n/de.common.js   German text shared by all pages (header, menus, footer, mail hint) — { "English text": "German text" }
-│   ├── i18n/de.<page>.js   German text of one page (index · company · food · vegan · levers)
+│   ├── i18n/de.<page>.js   German text of one page (index · company · food · vegan · levers · job)
 │   ├── js/concept.js       hero rewrite, 8-language Gigolingo demo, ecosystem tree
 │   ├── js/food-vegan.js    free-meal calculator, segmented-bar labels
 │   ├── js/company.js       role counts, team filters, #role-… deep links
@@ -80,6 +81,21 @@ in `localStorage` (`gigi-lang`) and reloads the page; `?lang=de` / `?lang=en` do
   `model` (a demand cut and a year — lever A) or `stageCuts` + `year` (a food-waste goal, read as a share of the wasted lives with the
   stage shares in `stages`); `presets` combine goals. The model is on the page (P1–P7) and in the file header: lives saved =
   1 − (1 − d)(1 − w·f). Sources are numbered by their order in the file, which must match the list in `levers.html`.
+- **The ecosystem tree (`index.html`, concept page):** each leaf is a `<g class="leaf" data-leaf="…">` in the inline SVG (viewBox 800×680) with a `data-branch` path under `.tree__wood`; its panel text comes from `DATA` in `assets/js/concept.js` and its chip from the `.eco__chips` groups. After adding a leaf, check label overlaps in English and German (long German labels are the usual cause).
+- **GiGi Job (`job.html`):** plain HTML, no data file. Every number sits next to its source `[n]`; the list under “Sources & method” has the same numbers and links
+  to the originals (homelessness report, the two Berlin Housing First documents, At Home/Chez Soi, the supported-employment trial and meta-analysis, IAB, the city lists).
+  The scenario in section 05 is arithmetic on two cited numbers (34% vs 22% → 12 more jobs per 100; × the IAB’s almost €27,000) and says so. Place names come only from the
+  official city lists; opening hours are deliberately left out. Project colour: `--p-job` in `base.css`; the header has a third pill (Food | Vegan | **Job**).
+- **Roles (`company.html#careers`):** each role is a `<details data-role data-team="…">`. Teams are the filter buttons (Engineering, Design, Research, Outreach &amp; Coaching,
+  Community &amp; Ops, Content, **Volunteer**); a volunteer role has `data-team="Volunteer"`. The counts are added by `company.js`; labels and counts sit in separate elements so the
+  German label does not depend on the count. German text for a new role goes into `assets/i18n/de.company.js`.
+- **The EU Protein Plan tracker (`levers.html#eu-files`, section 06):** `policy` in `assets/data/projection.js`. `firm` is the “how firm is the Plan?”
+  block (the feed target `from` / `to` / `year`, the options left to member states, the other measures); `columns` are the four stages
+  (Published · Already moving · Still to come · Missing at EU level); each of the `items` sits in one column (`col`), with a `stage`
+  label, who is responsible, and what the press release says — nothing else. The tally above the board is counted from the items.
+  **To update:** move an item to another `col` and change its `stage`, add a source to `sources` (always at the END, so no existing number moves,
+  and the same order in the list in `levers.html`), set `checked` to today, and add the German text to `assets/i18n/de.levers.js`.
+  Every stage is ProVeg’s reading of the Commission’s plan (press release of 7 July 2026); it has not been checked against the Commission’s documents.
 - **“When a number changes”:** one list, `assets/data/notes.js`, loaded by both pages. Put `mark: 'iii'` on an item, segment, cell or tile
   where a number differs from the same thing elsewhere (year, model, scope, rounding); the note lists every version with a
   page-qualified link (`vegan.html#…`, `levers.html#…`). A page lists only the notes whose marks it draws, in numeral order.

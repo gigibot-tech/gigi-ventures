@@ -473,7 +473,7 @@ window.GIGI_DICT = Object.assign(window.GIGI_DICT || {}, {
   "households & kitchens": "Haushalte & Küchen",
   "The plate": "Der Teller",
   "vegan by default": "Standardmäßig vegan",
-  "Germany eats 54.9 kg of meat per person a year — that’s the number we want to move. Every GiGi Food bowl is vegan: red lentils bring 25.4 g of protein per 100 g at €2.47/kg. <a class=\"link\" href=\"food.html\">GiGi Food</a>": "Deutschland verzehrt 54,9 kg Fleisch pro Person und Jahr – diese Zahl wollen wir bewegen. Jede GiGi Food Bowl ist vegan: Rote Linsen bringen 25,4 g Protein pro 100 g für 2,47 €/kg. <a class=\"link\" href=\"food.html\">GiGi-Essen</a>",
+  "Germany eats 54.9 kg of meat per person a year — that’s the number we want to move. Every GiGi Food bowl is vegan: red lentils bring 25.4 g of protein per 100 g at €2.47/kg. <a class=\"link\" href=\"food.html\">GiGi Food</a>": "Deutschland verzehrt 54,9 kg Fleisch pro Person und Jahr – diese Zahl wollen wir bewegen. Jede GiGi Food Bowl ist vegan: Rote Linsen bringen 25,4 g Protein pro 100 g für 2,47 €/kg. <a class=\"link\" href=\"food.html\">GiGi Food</a>",
   "Why chickens come first": "Warum Hühner an erster Stelle stehen",
   "93.6% of the 18 billion animal lives lost are chickens. A chicken gives far less meat than a cow, so every kilo of lost chicken stands for many more lives. That’s why we count animals as well as tonnes — and why we start with plants.": "93,6 % der 18 Milliarden verlorenen Tierleben sind Hühner. Ein Huhn gibt viel weniger Fleisch als eine Kuh, sodass jedes Kilo verlorenes Huhn viel mehr Leben bedeutet. Deshalb zählen wir sowohl Tiere als auch Tonnen – und beginnen bei Pflanzen.",
   "The last mile": "Die letzte Meile",

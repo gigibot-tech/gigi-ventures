@@ -37,6 +37,7 @@
   --p-ai: #d0438f;
   --p-vegan: #2f6f3a;
   --p-daysaver: #a8710a;
+  --p-job: #8b5a2b;
 
   /* Text + lines on a light surface */
   --surface: var(--paper);
@@ -89,6 +90,7 @@
   --p-ai: #e0599f;
   --p-vegan: #4f9a5e;
   --p-daysaver: #c4902a;
+  --p-job: #c08a55;
   background: var(--ink);
   color: var(--text);
 }
@@ -125,6 +127,7 @@
   --p-ai: #d0438f;
   --p-vegan: #2f6f3a;
   --p-daysaver: #a8710a;
+  --p-job: #8b5a2b;
   color: var(--text);
 }
 
@@ -529,6 +532,7 @@ table { border-collapse: collapse; }
 .sub-switch a[aria-current] { opacity: 1; }
 .sub-switch a[data-p="food"][aria-current] { background: var(--p-food); color: #0c0e12; }
 .sub-switch a[data-p="vegan"][aria-current] { background: var(--p-vegan); color: #ffffff; }
+.sub-switch a[data-p="job"][aria-current] { background: var(--p-job); color: #ffffff; }
 @media (min-width: 720px) {
   .sub-switch { display: inline-flex; }
 }
@@ -584,18 +588,22 @@ table { border-collapse: collapse; }
 
 /* The header has a fixed amount of room. Where a language does not fit all of it, the "Future roles" button steps aside
    (it is also in the mobile menu, and on every page's own call to action). German labels are longer, so it steps aside in more places. */
-@media (min-width: 1120px) and (max-width: 1159px) {
+@media (min-width: 720px) and (max-width: 759px) {
   .site-header .header-cta { display: none; }
 }
-@media (min-width: 720px) and (max-width: 799px) {
+@media (min-width: 1120px) and (max-width: 1199px) {
+  .site-header .header-cta { display: none; }
+}
+@media (min-width: 720px) and (max-width: 839px) {
   html[lang="de"] .header-cta { display: none; }
 }
-@media (min-width: 1120px) and (max-width: 1399px) {
+@media (min-width: 1120px) and (max-width: 1419px) {
   html[lang="de"] .header-cta { display: none; }
   html[lang="de"] .nav a { padding: 8px 9px; font-size: .9rem; }
 }
 @media (min-width: 1120px) and (max-width: 1199px) {
-  html[lang="de"] .nav a { padding: 8px 6px; }
+  html[lang="de"] .nav a { padding: 8px 5px; font-size: .86rem; }
+  html[lang="de"] .header-actions { gap: 6px; }
 }
 
 /* German: long compounds must break rather than push the layout. */

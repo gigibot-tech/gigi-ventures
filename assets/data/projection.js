@@ -106,6 +106,10 @@ window.GIGI_DATA.projection = {
       short: 'GiGi projection model',
       label: 'Our own calculation — the assumptions P1–P7 on this page, and the lever assumptions L1–L6 on the GiGi Vegan page',
     },
+    provegplan: {
+      short: 'ProVeg, 7 July 2026',
+      label: 'ProVeg International, press release of 7 July 2026 on the EU Protein Plan — ProVeg’s reading of the Commission’s plan; we have not checked the Commission’s own documents',
+    },
   },
 
   // The notes (≠i …) live in assets/data/notes.js, one list for both pages.
@@ -355,6 +359,96 @@ window.GIGI_DATA.projection = {
       caveat: 'Same reading as SDG 12.3: food in tonnes, applied to meat (P5). It binds states, not companies or households.',
     },
   ],
+
+  // The EU Protein Plan, tracked (levers.html, section 06). Every stage below is the one ProVeg's press release of 7 July 2026 gives —
+  // nothing is added from elsewhere. To update: change `stage` / `col` of an item, add the new source to `sources`, and change `checked`.
+  policy: {
+    src: 'provegplan',
+    asOf: '7 July 2026',
+    checked: '28 November 2026',
+    ui: {
+      firmTitle: 'How firm is the Plan?',
+      feed: 'Feed for animals',
+      food: 'Food for people',
+      target: 'A target',
+      noTarget: 'No comparable target',
+      noBar: 'no target',
+      options: 'Options for member states',
+      also: 'Also in the Plan',
+      total: 'items tracked',
+      jump: 'See the EU waste law card',
+      foot: 'The stages are the ones ProVeg’s press release gives. We have not checked the Commission’s own documents, so a stage may have moved since. Where the press release gives no detail, we give none.',
+      read: 'Press release of',
+      last: 'We last read it on',
+    },
+    firm: {
+      from: 25.8,
+      to: 35,
+      year: 2035,
+      feedText: 'EU-produced protein used in animal feed: from 25.8% to 35% by 2035.',
+      feedNote: 'Concrete and measurable.',
+      foodText: 'No target for protein grown directly for people.',
+      foodNote: 'Taxation, procurement and promotion are options for member states to consider, not commitments at EU level.',
+      options: [
+        'Taxation — e.g. lower VAT on plant proteins',
+        'Public procurement — locally grown pulses, “best value”',
+        'Promotion — pulses in schools, awareness campaigns',
+      ],
+      also: [
+        'Support for protein-crop value chains',
+        'Carbon and nature-credit incentives for legume farming',
+        'Support for producer organisations and long-term value chains',
+        'More investment in research and innovation',
+        'Plant-based foods named as a market opportunity',
+      ],
+      reading: 'Our reading: lever A is about what people eat, so the food side is the one that matters for it. The feed target is about where animal feed comes from, not about how much meat people eat. Nothing the press release names is about wasting less food — lever B — whose goal is the EU waste law (01 — The goals).',
+    },
+    columns: [
+      { id: 'published', title: 'Published', hint: 'On 7 July 2026' },
+      { id: 'open', title: 'Already moving', hint: 'Before the lawmakers or announced' },
+      { id: 'ahead', title: 'Still to come', hint: 'Named as future initiatives' },
+      { id: 'gap', title: 'Missing at EU level', hint: 'What ProVeg says is still absent' },
+    ],
+    items: [
+      {
+        id: 'plan', col: 'published', stage: 'Published · not binding', name: 'EU Protein Plan', who: 'European Commission',
+        full: 'Action Plan for resilience, strategic autonomy and sustainability of the EU protein system',
+        what: 'A Communication, not a law. It has measures on protein crops, public procurement, school food, research, value chains and investment, and one target — for animal feed. It will be carried out through the files in the next columns.',
+      },
+      {
+        id: 'livestock', col: 'published', stage: 'Published', name: 'EU Livestock Strategy',
+        what: 'Published the same day, alongside the Protein Plan. The press release says no more about it.',
+      },
+      {
+        id: 'cmo', col: 'open', stage: 'Before the co-legislators', name: 'CMO proposal on reserved terms for meat products', ref: 'COM(2024) 577',
+        what: 'A legislative proposal that the press release lists among the files that will decide how far the Plan goes. It is currently before the co-legislators.',
+      },
+      {
+        id: 'procurement', col: 'open', stage: 'Announced', name: 'Stronger public procurement',
+        what: 'The Plan says locally grown pulses fit the announced “best value” approach to public buying. For food, procurement is an option for member states, not an EU commitment.',
+      },
+      {
+        id: 'cap', col: 'ahead', stage: 'To come', name: 'Post-2027 CAP negotiations',
+        what: 'The talks on the EU’s farm policy after 2027. The press release names them as one of the files that will carry out the Plan.',
+      },
+      {
+        id: 'biotech', col: 'ahead', stage: 'To come', name: 'Biotech Act II',
+        what: 'Named as a future initiative that will carry out the Plan. The press release gives no details.',
+      },
+      {
+        id: 'national', col: 'ahead', stage: 'To come', name: 'National protein plans and Protein Dialogues', who: 'Member states',
+        what: 'Where taxation, procurement and promotion for plant proteins would be decided: the Plan leaves them to national discretion.',
+      },
+      {
+        id: 'foodplan', col: 'gap', stage: 'Missing', name: 'An EU plan for plant-based foods', who: 'ProVeg’s call, not an official initiative',
+        what: 'A plan to scale up plant-based foods for people. Plans like it are already emerging in member states; at EU level there is none. ProVeg calls it the natural next step.',
+      },
+      {
+        id: 'danish', col: 'gap', stage: 'Exists in Denmark', name: 'Danish Action Plan on Plant-Based Foods', who: 'Denmark',
+        what: 'The EU Plan points to it as a model for member states. An equivalent at EU level does not exist yet.',
+      },
+    ],
+  },
 
   presets: [
     { id: 'both', label: 'ProVeg + SDG 12.3', goals: ['proveg', 'sdg'] },

@@ -668,6 +668,106 @@
     root.replaceChildren(rows, fn.summary(ui.sources, used));
   };
 
+  /* ===================== 6 · The EU Protein Plan, tracked ===================== */
+  const policy = (root) => {
+    const P = D.policy;
+    const u = P.ui;
+    const F = P.firm;
+    const usedP = [];
+    const wrap = el('div', 'ppol');
+
+    // How firm is the Plan? Feed has a number; food has options. The bar uses the site's own key: solid = set, dashed = still to reach, dotted = none.
+    const firm = el('section', 'ppol__firm');
+    firm.setAttribute('aria-labelledby', 'ppol-firm-h');
+    const fhead = el('div', 'ppol__firmhead');
+    const fh = el('h3', 'ppol__h', u.firmTitle);
+    fh.id = 'ppol-firm-h';
+    const fsrc = el('p', 'ppol__src');
+    fsrc.appendChild(fn.cite(P.src, usedP));
+    fhead.append(fh, fsrc);
+
+    const chips = (items, cls) => {
+      const ul = list(cls);
+      items.forEach((t) => ul.appendChild(el('li', null, t)));
+      return ul;
+    };
+    const feed = el('div', 'pfirm pfirm--feed');
+    const track = el('div', 'pfirm__track');
+    track.setAttribute('aria-hidden', 'true');
+    const now = el('span', 'pfirm__now');
+    now.style.setProperty('--w', F.from);
+    const gain = el('span', 'pfirm__gain');
+    gain.style.setProperty('--w', F.to - F.from);
+    track.append(now, gain);
+    const ticks = el('div', 'pfirm__ticks');
+    ticks.setAttribute('aria-hidden', 'true');
+    const t1 = el('span', 'pfirm__tick pfirm__tick--from', `${fmt(F.from, 1)}%`);
+    t1.style.setProperty('--x', F.from);
+    const t2 = el('span', 'pfirm__tick', `${F.to}% · ${F.year}`);
+    t2.style.setProperty('--x', F.to);
+    ticks.append(t1, t2);
+    feed.append(el('p', 'pfirm__label', u.feed), el('span', 'mtag', u.target), track, ticks, el('p', 'pfirm__text', F.feedText), el('p', 'pfirm__note', F.feedNote));
+
+    const food = el('div', 'pfirm pfirm--food');
+    const none = el('div', 'pfirm__track pfirm__track--none', u.noBar);
+    none.setAttribute('aria-hidden', 'true');
+    food.append(el('p', 'pfirm__label', u.food), el('span', 'mtag mtag--gap', u.noTarget), none, el('p', 'pfirm__text', F.foodText), el('p', 'pfirm__note', F.foodNote),
+      el('p', 'pfirm__sub', u.options), chips(F.options, 'pfirm__opts'));
+    const rows = el('div', 'ppol__rows');
+    rows.append(feed, food);
+
+    const also = el('div', 'ppol__also');
+    also.append(el('p', 'pfirm__sub', u.also), chips(F.also, 'pfirm__opts'));
+    const reading = el('p', 'ppol__reading', F.reading);
+    const jump = el('p', 'ppol__jump');
+    const a = el('a', 'link', u.jump);
+    a.href = '#goal-eu';
+    jump.appendChild(a);
+    firm.append(fhead, rows, also, reading, jump);
+
+    // The tally: computed from the items, so it stays right when an item moves.
+    const tally = list('ppol__tally');
+    const all = el('li', 'ppol__tally-all');
+    all.append(el('strong', null, String(P.items.length)), el('span', null, u.total));
+    tally.appendChild(all);
+    P.columns.forEach((c) => {
+      const li = el('li');
+      li.append(el('strong', null, String(P.items.filter((i) => i.col === c.id).length)), el('span', null, c.title));
+      tally.appendChild(li);
+    });
+
+    // The board: one column per stage, one card per initiative.
+    const board = el('div', 'ppol__board');
+    P.columns.forEach((c) => {
+      const col = el('section', `ppol__col ppol__col--${c.id}`);
+      col.setAttribute('aria-labelledby', `ppol-${c.id}`);
+      const h = el('h3', 'ppol__ch', c.title);
+      h.id = `ppol-${c.id}`;
+      const cards = list('ppol__cards');
+      P.items.filter((i) => i.col === c.id).forEach((it) => {
+        const li = el('li', `ppol__card ppol__card--${it.col}`);
+        li.id = `pol-${it.id}`;
+        li.append(el('span', `mtag ppol__stage ppol__stage--${it.col}`, it.stage), el('h4', 'ppol__name', it.name));
+        if (it.ref) li.appendChild(el('p', 'ppol__ref', it.ref));
+        if (it.full) li.appendChild(el('p', 'ppol__ref', it.full));
+        if (it.who) li.appendChild(el('p', 'ppol__who', it.who));
+        li.appendChild(el('p', 'ppol__what', it.what));
+        cards.appendChild(li);
+      });
+      col.append(h, el('p', 'ppol__hint', c.hint), cards);
+      board.appendChild(col);
+    });
+
+    const stamp = list('ppol__stamp');
+    [[u.read, P.asOf], [u.last, P.checked]].forEach(([k, v]) => {
+      const li = el('li');
+      li.append(el('span', null, k), el('strong', null, v));
+      stamp.appendChild(li);
+    });
+    wrap.append(firm, tally, board, el('p', 'ppol__foot', u.foot), stamp, fn.summary(ui.sources, usedP));
+    root.replaceChildren(wrap);
+  };
+
   const assumptions = (root) => {
     const box = el('div', 'passume');
     box.appendChild(el('h3', 'passume__title', 'Assumptions behind the projection'));
@@ -687,6 +787,7 @@
   document.querySelectorAll('[data-projection]').forEach(buildProjection);
   document.querySelectorAll('[data-passume]').forEach(assumptions);
   document.querySelectorAll('[data-goals]').forEach(goals);
+  document.querySelectorAll('[data-policy]').forEach(policy);
 
   U.renderNotes(); // the marks of this page exist now: list their notes
 

@@ -9,7 +9,7 @@ window.GIGI_DICT = Object.assign(window.GIGI_DICT || {}, {
   "Concept": "Konzept",
   "Company": "Unternehmen",
   "Food projects": "Food-Projekte",
-  "GiGi Food": "GiGi-Essen",
+  "GiGi Food": "GiGi Food",
   "Food": "Essen",
   "GiGi Vegan": "GiGi Vegan",
   "Vegan": "Vegan",
@@ -26,7 +26,7 @@ window.GIGI_DICT = Object.assign(window.GIGI_DICT || {}, {
   "GiGi × DaySaver": "GiGi × DaySaver",
   "GiGi × 4some": "GiGi × 4some",
   "GiGi × YHM": "GiGi × YHM",
-  "GiGi AI": "GiGi KI",
+  "GiGi AI": "GiGi AI",
   "iDO × GiGi": "iDO × GiGi",
   "Connect · learn · meet": "Vernetzen · lernen · treffen",
   "A calm feed of the people you chose — and the reason each post is there.": "Ein ruhiger Feed der von Ihnen ausgewählten Personen – und der Grund, warum jeder Beitrag dort ist.",
@@ -130,5 +130,7 @@ window.GIGI_DICT = Object.assign(window.GIGI_DICT || {}, {
   "Food-service meat waste: ≈ 85.8 kt (2018/19), a study estimate carried over from our earlier analysis. We could not re-verify the primary study, so it is marked unconfirmed and used only in scenario C.": "Fleischabfälle aus der Gastronomie: ≈ 85,8 kt (2018/19), eine aus unserer früheren Analyse übernommene Studienschätzung. Wir konnten die Primärstudie nicht erneut verifizieren, daher wird sie als unbestätigt markiert und nur in Szenario C verwendet.",
   "GiGi Vegan is a concept.": "GiGi Vegan ist ein Konzept.",
   "Facts first, then the plate. Spot an error in our numbers? Tell us — we’ll fix it in public.": "Zuerst die Fakten, dann der Teller. Erkennen Sie einen Fehler in unseren Zahlen? Sagen Sie es uns – wir werden es öffentlich beheben.",
-  "Two levers: projection": "Zwei Hebel: Projektion"
+  "Two levers: projection": "Zwei Hebel: Projektion",
+  "GiGi Job": "GiGi Job",
+  "Job": "Job"
 });

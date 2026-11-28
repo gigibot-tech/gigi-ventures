@@ -237,6 +237,64 @@
 .pgoal__more > p + p { margin-top: 8px; }
 @media (max-width: 520px) { .pgoal__res li { grid-template-columns: auto minmax(0, 1fr); } .pgoal__pct { grid-column: 1 / -1; } }
 
+/* ---- (6) The EU Protein Plan, tracked ---- */
+.ppol { display: grid; gap: 22px; }
+.ppol__firm { display: grid; gap: 16px; padding: 18px 20px; border: 1px solid var(--line-strong); border-radius: var(--r-l); background: var(--card); }
+.ppol__firmhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; }
+.ppol__h { font-size: 1.15rem; font-weight: 800; line-height: 1.2; letter-spacing: -.02em; }
+.ppol__src { margin: 0; }
+.ppol__rows { display: grid; gap: 22px; }
+@media (min-width: 900px) { .ppol__rows { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 34px; } }
+.pfirm { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.pfirm__label { margin: 0; font-family: var(--f-mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-2); }
+/* The bar: solid = the 25.8% that exists, dashed = the stretch the target adds, dotted and empty = no target at all. */
+.pfirm__track { box-sizing: border-box; display: flex; height: 16px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.pfirm__now { width: calc(var(--w) * 1%); border-radius: 4px 0 0 4px; background: var(--ink); }
+.pfirm__gain { box-sizing: border-box; width: calc(var(--w) * 1%); border: 2px dashed var(--ink); border-left: 0; border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--ink) 10%, var(--card)); }
+.pfirm__track--none { align-items: center; justify-content: center; border: 2px dotted var(--text-3); background: transparent; font-family: var(--f-mono); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-2); }
+.pfirm__ticks { position: relative; height: 1.3em; margin-top: -2px; font-family: var(--f-mono); font-size: .68rem; color: var(--text-2); }
+.pfirm__tick { position: absolute; top: 0; left: calc(var(--x) * 1%); padding-left: 6px; border-left: 1px solid var(--text-3); white-space: nowrap; }
+.pfirm__tick--from { padding: 0 6px 0 0; border-right: 1px solid var(--text-3); border-left: 0; transform: translateX(-100%); }
+.pfirm__text { margin: 0; font-size: .95rem; font-weight: 600; line-height: 1.45; }
+.pfirm__note { margin: 0; font-size: .86rem; line-height: 1.45; color: var(--text-2); }
+.pfirm__sub { margin: 6px 0 0; font-family: var(--f-mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-2); }
+.pfirm__opts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.pfirm__opts li { padding: 5px 11px; border: 1px solid var(--line-strong); border-radius: var(--r-pill); font-size: .84rem; line-height: 1.35; }
+.ppol__also { display: grid; gap: 8px; }
+.ppol__also .pfirm__sub { margin: 0; }
+.ppol__reading { margin: 0; max-width: 70ch; font-size: .92rem; line-height: 1.5; }
+.ppol__jump { margin: -8px 0 0; font-size: .9rem; }
+.ppol__tally { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; font-size: .88rem; color: var(--text-2); }
+.ppol__tally li { display: flex; align-items: baseline; gap: 6px; }
+.ppol__tally strong { font-size: 1.5rem; font-weight: 700; line-height: 1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; color: var(--text); }
+.ppol__tally-all { padding-right: 22px; border-right: 1px solid var(--line-strong); }
+.ppol__board { display: grid; gap: 22px; }
+@media (min-width: 720px) { .ppol__board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; align-items: start; } }
+@media (min-width: 1200px) { .ppol__board { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } }
+.ppol__col { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.ppol__ch { font-size: 1.02rem; font-weight: 800; line-height: 1.2; letter-spacing: -.015em; }
+.ppol__hint { margin: 0 0 8px; font-size: .8rem; line-height: 1.4; color: var(--text-2); }
+.ppol__cards { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ppol__card { display: grid; gap: 6px; align-content: start; min-width: 0; padding: 14px 15px; border: 1px solid var(--line-strong); border-radius: var(--r-l); background: var(--card); }
+.ppol__card--ahead { border-style: dashed; }
+.ppol__card--gap { border: 2px dotted var(--text-3); }
+.ppol__name { font-size: 1.02rem; font-weight: 800; line-height: 1.2; letter-spacing: -.015em; }
+.ppol__ref { margin: 0; font-family: var(--f-mono); font-size: .68rem; line-height: 1.45; color: var(--text-2); }
+.ppol__who { margin: 0; font-size: .82rem; font-weight: 600; line-height: 1.35; }
+.ppol__what { margin: 0; font-size: .86rem; line-height: 1.45; color: var(--text-2); }
+/* The stage says it in words and in a mark: filled = published, outlined = moving, dashed = to come, dotted = missing. */
+.ppol__stage::before { margin-right: 6px; }
+.ppol__stage--published::before { content: "✓"; content: "✓" / ""; }
+.ppol__stage--open { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--text-2); }
+.ppol__stage--open::before { content: "●"; content: "●" / ""; }
+.ppol__stage--ahead { background: transparent; color: var(--text); box-shadow: none; border: 1.5px dashed var(--text-2); }
+.ppol__stage--ahead::before { content: "○"; content: "○" / ""; }
+.ppol__stage--gap { background: transparent; color: var(--text-2); box-shadow: none; border: 1.5px dotted var(--text-2); }
+.ppol__stage--gap::before { content: "+"; content: "+" / ""; }
+.ppol__foot { margin: 0; max-width: 70ch; font-size: .86rem; line-height: 1.5; color: var(--text-2); }
+.ppol__stamp { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; padding: 0; list-style: none; font-family: var(--f-mono); font-size: .7rem; color: var(--text-2); }
+.ppol__stamp strong { margin-left: 6px; font-weight: 500; color: var(--text); }
+
 /* "Next page" link on the GiGi Vegan page and the way back */
 .lback { margin: 0; font-size: .9rem; }
 
