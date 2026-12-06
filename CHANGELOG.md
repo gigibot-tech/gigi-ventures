@@ -3,6 +3,18 @@
 All notable changes to the GiGi Ventures site. Dates are when the change was made.
 The site is plain HTML/CSS/JS with no build step, so there are no version numbers.
 
+## 2026-12-05
+
+### Added (GiGi Job: who we need, and a corrected sum)
+- **Section 06 “Who we need”** on `job.html`: eight partners — job centre, Bundesagentur für Arbeit, local advisory board, municipal housing-welfare office, Housing First provider, day centres and street work, health and pension insurance, employers — each with what it does and what we would need from it. Sources moved below it; new sources [9]–[12].
+- **The sum is corrected.** The earlier “up to €324,000 a year” assumed every job saves the full benefit and left out the cost of subsidies. It is now a benchmark: of 100 people in the § 16i programme, about 21 were in unsubsidised work and about 15 in subsidised work half a year after the subsidy ended (BA, July 2024); a subsidised place cost about €22,000 a year on average, with Passiv-Aktiv-Transfer (BIAJ, 2022). Rough sum: about €237,000 a year per 100 people, before team costs, labelled as a benchmark and not a forecast.
+- **Proposal for partners** in `docs/gigi-job-proposal.de.md` (German, draft, not sent): the numbers with their source and verification status, a partner table, the legal frame to check, the sum and its formula, risks, a 90-day pilot outline and the source list.
+- **Checked against the documents, not summaries:** BA “Teilhabe am Arbeitsmarkt (§ 16i SGB II) – 5 Jahre nach der Einführung” (July 2024); BA Weisung § 16i (version of 29.11.2021); BIAJ cost table (16.12.2022); BMAS research report 534 (GISS, 2019); the Berlin Housing First reports 2021 and 2024 (the 40 housed people and the landlord confidentiality point); the Arbeitsagentur page on the 2026 reform.
+- **Not verified yet:** the current text of § 16i and the Weisung after the reform of 1 July 2026 (the Weisung we read is from 2021); the AZAV obligation for a coaching tender; the reachability rule for people without an address (secondary sources only); the health-insurance clearing route (sources from 2007–2018).
+- **Corrected in the Weisung reading:** coaching is mandatory for the subsidy. That conflicts with our rule of no pressure; the page now says so as an open question.
+- German: 45 new entries for the partners, the benchmark and the sources; the replaced entries were removed.
+- Not committed.
+
 ## 2026-11-28
 
 ### Added (GiGi Job — a new project page, and roles for it)

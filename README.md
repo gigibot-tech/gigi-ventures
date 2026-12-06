@@ -27,6 +27,7 @@ Then open http://localhost:4321. Opening the HTML files straight from Finder wor
 gigi-ventures/
 ├── index.html · company.html · food.html · vegan.html · levers.html · job.html
 ├── netlify.toml · CHANGELOG.md
+├── docs/gigi-job-proposal.de.md   the GiGi Job proposal for partners (German, draft)
 ├── assets/
 │   ├── img/gigi-logo.png   the GiGi wordmark (transparent PNG, trimmed, 960 px wide): header logo on every page + the big footer mark on the concept page
 │   ├── css/base.css        tokens, reset, header, buttons, logo, footer, reveal (shared)
@@ -86,6 +87,7 @@ in `localStorage` (`gigi-lang`) and reloads the page; `?lang=de` / `?lang=en` do
   to the originals (homelessness report, the two Berlin Housing First documents, At Home/Chez Soi, the supported-employment trial and meta-analysis, IAB, the city lists).
   The scenario in section 05 is arithmetic on two cited numbers (34% vs 22% → 12 more jobs per 100; × the IAB’s almost €27,000) and says so. Place names come only from the
   official city lists; opening hours are deliberately left out. Project colour: `--p-job` in `base.css`; the header has a third pill (Food | Vegan | **Job**).
+  Section 06 “Who we need” lists the eight partners (job centre, Bundesagentur für Arbeit, local advisory board, housing welfare office, Housing First provider, day centres, health and pension insurance, employers) and what each would need. The full proposal for partners, in German with sources and their verification status, is in `docs/gigi-job-proposal.de.md`. The benchmark in section 05 is arithmetic on the BA and BIAJ figures cited there; if those figures change, change the sentence and the formula together.
 - **Roles (`company.html#careers`):** each role is a `<details data-role data-team="…">`. Teams are the filter buttons (Engineering, Design, Research, Outreach &amp; Coaching,
   Community &amp; Ops, Content, **Volunteer**); a volunteer role has `data-team="Volunteer"`. The counts are added by `company.js`; labels and counts sit in separate elements so the
   German label does not depend on the count. German text for a new role goes into `assets/i18n/de.company.js`.
