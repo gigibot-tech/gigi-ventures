@@ -1,7 +1,6 @@
 /* German translations. */
 window.GIGI_DICT = Object.assign(window.GIGI_DICT || {}, {
   "GiGi Ventures — European venture studio for human-centred technology": "GiGi Ventures – Europäisches Venture-Studio für menschenzentrierte Technologie",
-  "GiGi Ventures designs, builds and grows products that respect people’s time: GiGi Social, Gigolingo, GiGi × 4some, GiGi AI on your device, iDO × GiGi, GiGi × YHM (YourHealthMatch), GiGi × DaySaver (food tracking), and the GiGi Food and GiGi Vegan projects.": "GiGi Ventures entwirft, baut und baut Produkte an, die die Zeit der Menschen respektieren: GiGi Social, Gigolingo, GiGi × 4some, GiGi AI auf Ihrem Gerät, iDO × GiGi, GiGi × YHM (YourHealthMatch), GiGi × DaySaver (Lebensmittelverfolgung) und die Projekte GiGi Food und GiGi Vegan.",
   "GiGi Ventures — technology that respects people’s time": "GiGi Ventures – Technologie, die die Zeit der Menschen respektiert",
   "A European venture studio building technology that respects people’s time.": "Eine europäische Venture-Studio-Bautechnologie, die die Zeit der Menschen respektiert.",
   "GiGi Ventures, company home": "GiGi Ventures, Firmenheimat",
@@ -15,7 +14,6 @@ window.GIGI_DICT = Object.assign(window.GIGI_DICT || {}, {
   "Product partnership — GiGi Ventures": "Produktpartnerschaft – GiGi Ventures",
   "Hello GiGi Ventures,\r\n\r\nI’d like to talk about a partnership.\r\n\r\nWho we are:\r\nWhat we could build together:\r\n": "Hallo GiGi Ventures,\r\n\r\nIch möchte über eine Partnerschaft sprechen.\r\n\r\nWer wir sind:\r\nWas wir gemeinsam aufbauen könnten:",
   "Partner with us <span class=\"btn__arrow btn__arrow--ne\" aria-hidden=\"true\">↗</span>": "Arbeiten Sie mit uns <span class=\"btn__arrow btn__arrow--ne\" aria-hidden=\"true\">↗</span>",
-  "Working with <strong>iDO</strong> · <strong>4some</strong> · <strong>YHM</strong> · <strong>DaySaver</strong>": "Arbeiten mit <strong>iDO</strong> · <strong>4some</strong> · <strong>YHM</strong> · <strong>DaySaver</strong>",
   "A feed that ends": "Ein Feed, der endet",
   "In design": "Im Design",
   "Languages through media": "Sprachen durch Medien",
@@ -25,7 +23,6 @@ window.GIGI_DICT = Object.assign(window.GIGI_DICT || {}, {
   "On-device, multimodal": "On-Device, multimodal",
   "Startup ideas": "Startup-Ideen",
   "Partner": "Partner",
-  "Doctors that fit, in Germany": "Ärzte, die passen, in Deutschland",
   "Live": "Live",
   "Vegan meals as infrastructure": "Vegane Mahlzeiten als Infrastruktur",
   "Facts & report": "Fakten & Bericht",
@@ -41,19 +38,14 @@ window.GIGI_DICT = Object.assign(window.GIGI_DICT || {}, {
   "See the ecosystem tree <span aria-hidden=\"true\">→</span>": "Siehe den Ökosystembaum <span aria-hidden=\"true\">→</span>",
   "Group 01 · apps": "Gruppe 01 · Apps",
   "Finite — we try to detect dopamine dips — explainable.": "Endlich – wir versuchen, Dopamin-Einbrüche zu erkennen – erklärbar.",
-  "Concept <span aria-hidden=\"true\">→</span>": "Konzept <span aria-hidden=\"true\">→</span>",
   "Languages through songs, videos and articles — Japanese, Korean, Chinese, Spanish, French, German, Italian, Turkish and more. Our first project.": "Sprachen durch Lieder, Videos und Artikel – Japanisch, Koreanisch, Chinesisch, Spanisch, Französisch, Deutsch, Italienisch, Türkisch und mehr. Unser erstes Projekt.",
   "Uses AI": "Verwendet KI",
   "Group 02 · AI": "Gruppe 02 · KI",
   "AI where it helps": "KI, wo sie hilft",
-  "Multimodal — on-device — shared by every leaf. 4some already uses it; YHM could.": "Multimodal – auf dem Gerät – von jedem Blatt geteilt. 4some nutzt es bereits; YHM könnte.",
   "Concept · to be shared": "Konzept · zum Teilen",
   "One multimodal AI — text, voice and images — that runs on your phone and is shared by every GiGi app.": "Eine multimodale KI – Text, Sprache und Bilder – die auf Ihrem Telefon läuft und von jeder GiGi-App geteilt wird.",
   "Never lose a startup idea again: voice capture, AI evaluation, a lean-startup path and European funding matches.": "Verlieren Sie nie wieder eine Startup-Idee: Spracherfassung, KI-Bewertung, ein Lean-Startup-Pfad und europäische Finanzierungspartner.",
   "AI-ready": "KI-bereit",
-  "YourHealthMatch: international patients in Germany find a doctor who speaks their language and fits their insurance; clinics open their own times. Matching runs on rules today — GiGi AI could add language help and ranking later. Germany pilot, deployed at yourhealthmatch.de.": "YourHealthMatch: Internationale Patienten finden in Deutschland einen Arzt, der ihre Sprache spricht und zu ihrer Versicherung passt; Kliniken öffnen ihre eigenen Zeiten. Matching läuft heute nach Regeln – GiGi AI könnte später Sprachhilfe und Ranking hinzufügen. Deutschland-Pilot, eingesetzt bei yourhealthmatch.de.",
-  "Join the live waitlist <span aria-hidden=\"true\">↗</span>": "Tragen Sie sich auf die Live-Warteliste <span aria-hidden=\"true\">↗</span> ein",
-  "Match questionnaire <span aria-hidden=\"true\">↗</span>": "Übereinstimmungsfragebogen <span aria-hidden=\"true\">↗</span>",
   "Group 03 · real-world projects": "Gruppe 03 · reale Projekte",
   "Three projects: the kitchen, the facts and a food tracker. Every bowl in the kitchen is vegan.": "Drei Projekte: die Küche, die Fakten und ein Food-Tracker. Jede Schüssel in der Küche ist vegan.",
   "Concept · Berlin pilot": "Konzept · Berliner Pilot",
@@ -204,7 +196,6 @@ window.GIGI_DICT = Object.assign(window.GIGI_DICT || {}, {
   "Partners & investors": "Partner & Investoren",
   "Build it <span class=\"serif\">with us</span>": "Bauen Sie es <span class=\"serif\">mit uns</span>",
   "Product partners": "Produktpartner",
-  "iDO brings AI for founders, 4some real-life meetups, YHM doctors and patients together and DaySaver food tracking that doesn’t judge — next to our own first project, Gigolingo, for language learning. Have a product that respects people’s time? Let’s connect it.": "iDO bringt KI für Gründer, 4some-Meetups im echten Leben, YHM-Ärzte und -Patienten zusammen und DaySaver-Lebensmittelverfolgung, die nicht urteilt – neben unserem eigenen ersten Projekt, Gigolingo, zum Sprachenlernen. Haben Sie ein Produkt, das die Zeit der Menschen respektiert? Lass es uns verbinden.",
   "Talk partnerships <span aria-hidden=\"true\">→</span>": "Sprechen Sie über Partnerschaften <span aria-hidden=\"true\">→</span>",
   "Food partners": "Food-Partner",
   "Pilot sites, food rescuers and retailers, municipalities, NGOs, researchers and volunteers for GiGi Food — and data partners for GiGi Vegan.": "Pilotstandorte, Lebensmittelretter und Einzelhändler, Kommunen, NGOs, Forscher und Freiwillige für GiGi Food – und Datenpartner für GiGi Vegan.",
@@ -229,7 +220,6 @@ window.GIGI_DICT = Object.assign(window.GIGI_DICT || {}, {
   "Datenschutz": "Datenschutz",
   "No cookies. No trackers. Fonts via Bunny Fonts (EU).": "Keine Kekse. Keine Tracker. Schriftarten über Bunny Fonts (EU).",
   // GiGi Job: roles, volunteers, filters
-  "GiGi Ventures designs, builds and grows products that respect people’s time: GiGi Social, Gigolingo, GiGi × 4some, GiGi AI on your device, iDO × GiGi, GiGi × YHM (YourHealthMatch), GiGi × DaySaver (food tracking), and the GiGi Food, GiGi Vegan and GiGi Job projects.": "GiGi Ventures entwirft, baut und entwickelt Produkte weiter, die die Zeit der Menschen respektieren: GiGi Social, Gigolingo, GiGi × 4some, GiGi AI auf Ihrem Gerät, iDO × GiGi, GiGi × YHM (YourHealthMatch), GiGi × DaySaver (Lebensmittelverfolgung) sowie die Projekte GiGi Food, GiGi Vegan und GiGi Job.",
   "future roles* — register your interest": "künftige Stellen* – Interesse anmelden",
   "Work": "Arbeit",
   "From the street into a job": "Von der Straße in den Job",
@@ -363,5 +353,16 @@ window.GIGI_DICT = Object.assign(window.GIGI_DICT || {}, {
   "Job partners": "Job-Partner",
   "Day centres and street-work teams, Housing First providers, employers who would hire and train, and people with their own experience — for GiGi Job.": "Tagesstätten und Straßensozialarbeit, Housing-First-Träger, Arbeitgeber, die einstellen und ausbilden würden, und Menschen mit eigener Erfahrung – für GiGi Job.",
   "GiGi Job — partner or pilot": "GiGi Job – Partner oder Pilot",
-  "Partner with GiGi Job <span aria-hidden=\"true\">→</span>": "Partner von GiGi Job werden <span aria-hidden=\"true\">→</span>"
+  "Partner with GiGi Job <span aria-hidden=\"true\">→</span>": "Partner von GiGi Job werden <span aria-hidden=\"true\">→</span>",
+  // 4some: official app, store, open-source beta
+  "Official app <span aria-hidden=\"true\">↗</span>": "Offizielle App <span aria-hidden=\"true\">↗</span>",
+  "Google Play <span aria-hidden=\"true\">↗</span>": "Google Play <span aria-hidden=\"true\">↗</span>",
+  "Open-source beta <span aria-hidden=\"true\">↗</span>": "Open-Source-Beta <span aria-hidden=\"true\">↗</span>",
+  "Small real-life meetups, four people at a time. An AI helps with the planning, so people can just meet.": "Kleine Treffen im echten Leben, vier Menschen auf einmal. Eine KI hilft bei der Planung, damit sich die Menschen einfach treffen können.",
+  // restored: still used on the page (the removal matched too widely)
+  "Concept <span aria-hidden=\"true\">→</span>": "Konzept <span aria-hidden=\"true\">→</span>",
+  "GiGi Ventures designs, builds and grows products that respect people’s time: GiGi Social, Gigolingo, GiGi × 4some, GiGi AI on your device, iDO × GiGi, GiGi × DaySaver (food tracking), and the GiGi Food, GiGi Vegan and GiGi Job projects.": "GiGi Ventures entwirft, baut und entwickelt Produkte weiter, die die Zeit der Menschen respektieren: GiGi Social, Gigolingo, GiGi × 4some, GiGi AI auf Ihrem Gerät, iDO × GiGi, GiGi × DaySaver (Lebensmittelverfolgung) sowie die Projekte GiGi Food, GiGi Vegan und GiGi Job.",
+  "Working with <strong>iDO</strong> · <strong>4some</strong> · <strong>DaySaver</strong>": "Arbeiten mit <strong>iDO</strong> · <strong>4some</strong> · <strong>DaySaver</strong>",
+  "Multimodal — on-device — shared by every leaf. 4some already uses it.": "Multimodal – auf dem Gerät – von jedem Blatt geteilt. 4some nutzt es bereits.",
+  "iDO brings AI for founders, 4some real-life meetups and DaySaver food tracking that doesn’t judge — next to our own first project, Gigolingo, for language learning. Have a product that respects people’s time? Let’s connect it.": "iDO bringt KI für Gründer, 4some-Treffen im echten Leben und DaySaver-Ernährungstracking zusammen, das nicht urteilt – neben unserem eigenen ersten Projekt, Gigolingo, zum Sprachenlernen. Haben Sie ein Produkt, das die Zeit der Menschen respektiert? Lassen Sie uns das verbinden."
 });

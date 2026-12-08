@@ -3,6 +3,32 @@
 All notable changes to the GiGi Ventures site. Dates are when the change was made.
 The site is plain HTML/CSS/JS with no build step, so there are no version numbers.
 
+## 2026-12-08
+
+### Removed (GiGi × YHM — YourHealthMatch)
+- YourHealthMatch is no longer on the site, in any language, and is not in the production files. The tree leaf, branch and chip, the AI-orbit partner circle, the “06 — Health” section, the header and mobile “Health” links, the footer and company-page entries, the panel data, the tree and company copy, the `--p-yhm` colour and the German entries were removed. Sections below it renumbered: Food → 06, Join → 07.
+- The removed code and text are kept **outside the repo**, in `archive/yhm/` next to the repo folder (`../archive/yhm/`), so no Netlify deploy (the publish folder is the repo root) can serve them. Git history still has them (last commit before the removal: `67cf948`).
+- The CHANGELOG and README no longer mention YHM either; the entries about YHM were taken out, and the mixed ones lost only their YHM clause.
+- The tree description and the orbit description say “the partner iDO × GiGi” only; the tree caption now says four groups, matching the leaves.
+
+## 2026-12-06
+
+### Changed (GiGi × 4some: official app, store page, open-source beta)
+- 4some now links **Official app** (4some.social), **Google Play** (social.foursome.app) and **Open-source beta** (the web beta) — in the concept page section, the tree panel (new row of extra links) and the company page. The footer “GiGi × 4some” links point to the official site. No App Store link yet: the site and a web search showed none, so add it when you have it (`more` in `DATA.some` in `assets/js/concept.js`, and the three link rows).
+- The company page no longer says “Gigi plans, people meet”; it says an AI helps with the planning (same as the concept page). German for all of it.
+
+### Changed (concept page: order, tree captions, who is involved, accurate descriptions)
+- **The three rules now come after the ecosystem tree** and are smaller (03 — Manifesto, after 02 — One ecosystem). The header and mobile menu list Ecosystem before Manifesto.
+- **Tree caption:** the line “…so 4some already uses it and the other could” is gone. It now says AI is a layer that leaves can use: 4some already uses it to help plan meetups; the others can plug in where it helps.
+- **Who is involved:** a leaf’s panel can show small dashed role placeholders under “People involved · placeholders” — roles only, no names: GiGi × 4some: business co-founder, CTO; GiGi AI: CTO; iDO × GiGi: CEO. Other leaves show none until roles are added (`people` in `DATA`).
+- **Section 04** is now “The apps” (it repeated the tree’s “Connect · learn · meet” group), without “In one”. The line “we try to detect dopamine dips” moved from the section’s intro to GiGi Social’s own text, because it is only about GiGi Social. Gigolingo is described as starting with songs. 4some’s text says an AI helps with the planning (“Gigi plans” is gone); GiGi AI’s links say it could keep that planning on the device, as an idea.
+- The hero says “Gigolingo: languages, starting with the songs you love”.
+- **German:** all of these, and — missing until now — the panel texts of every leaf except the first (about 40 strings), which were shown in English.
+
+### Changed (concept page: the hero text names the projects)
+- The old line (“A social network that ends. Languages from the songs you love. Meetups that actually happen. An AI that stays on your phone. Vegan food as infrastructure. One ecosystem, grown bottom-up in Europe.”) is replaced by two short paragraphs. First, each project with its name and one phrase: GiGi Social (a healthier social network), Gigolingo (languages from the mass media you love), GiGi × 4some (meeting people organically, so meetups actually happen), GiGi AI (an AI that stays on your phone). Second, the bigger claim: big companies can build apps like these; we also go after the ethical problems — vegan food as infrastructure for everyone (GiGi Food), a job for everyone (GiGi Job) — as one venture and one ecosystem growing bottom-up in Europe, “trying to do exactly that”.
+- The meta description of the concept page no longer says “a social network that ends”; it now ends with “a path from the street into a job”. German updated for both. Not changed: the company page lead still says “a social network that ends”.
+
 ## 2026-12-05
 
 ### Added (GiGi Job: who we need, and a corrected sum)
@@ -82,7 +108,7 @@ The site is plain HTML/CSS/JS with no build step, so there are no version number
 - **GiGi × DaySaver** — food and calorie tracking — is a new leaf in the Food group: in the ecosystem tree, as a chip, with a panel text, and on the company page (hero list and the Food card, now “Three projects”). Colour `--p-daysaver` (amber, validated against its tree neighbours food · lingo · vegan · social; the dark-surface value was not validated).
 - The copy comes from the DaySaver research doc (`GigolingoConcept/DaySaver.md`): diet apps lose people because logging takes too long, the numbers overwhelm and the feedback feels like a verdict; personas want plain explanations, no scores and no punishment for logging late. The status is *concept*; it is not claimed to use AI (the panel says GiGi AI could help with the photo step later — an idea, not a feature).
 - **Note:** the `daysaver` code folder on this machine is a different app (an iPhone “life-state” detector for home/bed), so none of its README was used.
-- **Ecosystem tree made smaller:** leaves are about 15% smaller (ring 48→41, disc 40→34, glyphs and icons scaled to match), so the left side has room for a fourth leaf; the “Next leaf” label moved to the left of its leaf so it no longer touches “GiGi × 4some”, and GiGi × 4some / GiGi × YHM have more space between their names. Branch and link paths were re-fitted to the new radii.
+- **Ecosystem tree made smaller:** leaves are about 15% smaller (ring 48→41, disc 40→34, glyphs and icons scaled to match), so the left side has room for a fourth leaf; the “Next leaf” label moved to the left of its leaf so it no longer touches “GiGi × 4some”, and GiGi × 4some has more space from its neighbours. Branch and link paths were re-fitted to the new radii.
 - No AI claim, link, number or source was changed elsewhere; the orbit graphic in the GiGi AI section is unchanged (DaySaver is not shown as an AI user).
 
 ### Changed (logo)
@@ -93,21 +119,12 @@ The site is plain HTML/CSS/JS with no build step, so there are no version number
 
 ## 2026-11-23
 
-### Changed (three groups, AI as a layer, YHM live)
+### Changed (three groups, AI as a layer)
 - **Removed** the four-number strip on the company page (7 products and concepts · 3 groups · 160 vegan meals · 0 infinite feeds).
-- **The same three groups on both pages:** *Connect · learn · meet* (GiGi Social, Gigolingo, GiGi × 4some) · *AI* (GiGi AI, iDO × GiGi, GiGi × YHM) · *Food* (GiGi Food, GiGi Vegan).
+- **The same three groups on both pages:** *Connect · learn · meet* (GiGi Social, Gigolingo, GiGi × 4some) · *AI* (GiGi AI, iDO × GiGi) · *Food* (GiGi Food, GiGi Vegan).
   The company page already had them; the concept page now groups its chips and the panel text the same way, and the company hero panel lists them. “Non-AI core” is gone as a label.
-- **AI is a layer, not a group of its own products:** GiGi × 4some is marked *Uses AI* (social meetups happen through an AI) and GiGi × YHM *AI-ready* (it could use GiGi AI for language help and ranking — stated as an idea, not a feature; today it matches on rules). YHM moved to the AI side of the tree
-  and joined the orbit graphic as a second partner next to iDO.
-- **YHM live:** buttons *Join the live waitlist* (yourhealthmatch.de/#join) and *Try the match questionnaire* (yourhealthmatch.de/patient/requirements, a demo profile that stays in the visitor’s browser). Both open in a new tab; nothing is sent to GiGi Ventures. The same links are on the company page.
+- **AI is a layer, not a group of its own products:** GiGi × 4some is marked *Uses AI* (social meetups happen through an AI).
 - **Naming:** GiGi Food and GiGi Vegan are *projects* (real-world projects, as opposed to apps); “Concept” stays only as a stage word on their status pills. Footer columns and labels say “Projects”.
-
-### Added (GiGi × YHM)
-- **GiGi × YHM — YourHealthMatch** joined the site as a partner, in the style of “iDO × GiGi”: a **leaf on the ecosystem tree** (AI side — see the next entry — with its own chip and panel), a new
-  **“06 — Health · matching” section** on the concept page (what it does in four steps, status *Partner · live*, link to **yourhealthmatch.de**, and how it is deployed: a static SvelteKit app with Netlify functions),
-  the **company page** (portfolio list, “Food and health” group, hero note, partner text, footer) and the footers of both pages. Sections below it renumber: Food → 07, Join → 08.
-- **New project hue `--p-yhm`** (cobalt `#1f4fa8`, `#5b84e0` on dark), validated with the palette script against its neighbours on the tree (Gigolingo · Food · Vegan) and on the chips.
-- Source of the copy: the YourHealthMatch repository (README, `docs/services.md`, positioning). It says what the service does and what it does not claim (not a medical practice, not emergency care); the live URLs `yourhealthmatch.de` and `yourhealthmatch.netlify.app` answered with HTTP 200 on 2026-11-23.
 
 ### Changed (Germany's meat block estimated too)
 - No bar is grey any more — the grey halves of Germany’s meat bar read like 50/50. The **4.6 Mt** (BZL, calculated consumption — waste still inside) is now the meat *total*, split with the EU-28 share (JRC, 2011: 23% wasted): **≈ 1.06 Mt wasted, ≈ 3.54 Mt consumed**, in lighter dashed shades, tagged *Estimate* (note ≠xvi).

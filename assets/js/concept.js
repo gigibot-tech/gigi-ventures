@@ -228,35 +228,32 @@
       },
       lingo: {
         name: 'Gigolingo', cat: 'Learn · languages · first leaf', color: 'var(--p-lingo)',
-        text: 'Learn languages through the songs, videos and articles you love — Japanese, Korean, Chinese, Spanish, French, German, Italian, Turkish and more.',
+        text: 'Learn languages through the songs you love first, then videos and articles — Japanese, Korean, Chinese, Spanish, French, German, Italian, Turkish and more.',
         links: ['GiGi Social — the words you’re learning show up where you read', 'GiGi AI — readings and voice practice on your device (concept)'],
         href: 'https://gigolingo.com', cta: 'gigolingo.com ↗', external: true,
       },
       some: {
         name: 'GiGi × 4some', cat: 'Meet · real-life meetups · uses AI', color: 'var(--p-some)',
-        text: 'Small meetups, four people at a time. Social meetups happen through an AI: Gigi plans, people meet — and the only number that counts is whether the meetup happened.',
-        links: ['GiGi Social — a good conversation can become a plan', 'GiGi AI — the planning is done by an AI, kept on your device (concept)'],
-        href: 'https://0some.netlify.app', cta: 'Open the beta ↗', external: true,
+        text: 'Small meetups, four people at a time. An AI helps with the planning, so people can just meet — and the only number that counts is whether the meetup happened.',
+        links: ['GiGi Social — a good conversation can become a plan', 'GiGi AI — could keep that planning on your device (an idea, not a feature)'],
+        people: ['Business co-founder', 'CTO'],
+        href: 'https://4some.social/', cta: 'Official app ↗', external: true,
+        more: [['Google Play ↗', 'https://play.google.com/store/apps/details?id=social.foursome.app'], ['Open-source beta ↗', 'https://0some.netlify.app']],
       },
       ai: {
         name: 'GiGi AI', cat: 'On-device · multimodal · concept, to be shared', color: 'var(--p-ai)',
         text: 'One AI for the whole ecosystem: text, voice and images, understood on your phone — so your data doesn’t have to leave it to be useful.',
-        links: ['Gigolingo — readings and pronunciation', 'GiGi × 4some — planning', 'iDO × GiGi — our AI partner, next door', 'GiGi × YHM — a health partner that could use it'],
+        links: ['Gigolingo — readings and pronunciation', 'GiGi × 4some — already uses AI to help plan meetups', 'iDO × GiGi — our AI partner, next door'],
+        people: ['CTO'],
         href: '#ai', cta: 'More below ↓',
       },
       ido: {
         name: 'iDO × GiGi', cat: 'AI · partner', color: 'var(--p-ido)',
         text: 'Never lose a startup idea again: capture it by voice, see its potential, follow a lean-startup path and find European funding.',
         links: ['GiGi Social — share progress with the people you chose', 'GiGi AI — side by side on the AI branch'],
+        people: ['CEO'],
         href: 'https://idoapp.eu', cta: 'idoapp.eu ↗', external: true,
-      },
-      yhm: {
-        name: 'GiGi × YHM', cat: 'AI-ready · health matching · partner · live', color: 'var(--p-yhm)',
-        text: 'YourHealthMatch helps international patients in Germany find a doctor who speaks their language and fits their insurance — and lets clinics open their own times. The match is the product; video is only a plugin.',
-        links: ['GiGi AI — could add language help and ranking later (an idea, not a feature)', 'Gigolingo — both start from the language a person speaks'],
-        href: 'https://yourhealthmatch.de/#join', cta: 'Join the live waitlist ↗', external: true,
-      },
-      food: {
+      },      food: {
         name: 'GiGi Food', cat: 'Food · real-world project · vegan', color: 'var(--p-food)',
         text: 'An idea that starts with a €500 grain cooker: basic meals as infrastructure — free where needed, self-financing by design, and every bowl is vegan.',
         links: ['GiGi Vegan — the facts behind the menu', 'GiGi Social — the kitchen posts when it’s open'],
@@ -295,6 +292,9 @@
     const textEl = $('[data-eco-text]', panel);
     const listEl = $('[data-eco-list]', panel);
     const linkEl = $('[data-eco-link]', panel);
+    const moreEl = $('[data-eco-more]', panel);
+    const peopleH = $('[data-eco-people-h]', panel);
+    const peopleEl = $('[data-eco-people]', panel);
     let current = '';
 
     const select = (id) => {
@@ -311,6 +311,21 @@
       textEl.textContent = d.text;
       listEl.textContent = '';
       d.links.forEach((t) => listEl.appendChild(make('li', null, t)));
+      // Small placeholders for who is involved: roles only, no names, and only where we have them.
+      peopleEl.textContent = '';
+      (d.people || []).forEach((r) => peopleEl.appendChild(make('li', null, r)));
+      peopleH.hidden = !d.people;
+      peopleEl.hidden = !d.people;
+      // Extra links (for example the store page and the open-source beta next to the official app).
+      moreEl.textContent = '';
+      (d.more || []).forEach(([label, url]) => {
+        const a = make('a', 'link', label);
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        moreEl.appendChild(a);
+      });
+      moreEl.hidden = !d.more;
       linkEl.textContent = d.cta;
       linkEl.href = d.href;
       if (d.external) {

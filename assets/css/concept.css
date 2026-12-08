@@ -121,6 +121,8 @@
   color: var(--text-2);
   font-size: clamp(1.05rem, 1.3vw, 1.2rem);
 }
+.hero__lead strong { color: var(--text); font-weight: 600; }
+.hero__lead--more { margin-top: 12px; }
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
@@ -243,36 +245,37 @@
 @media (min-width: 1000px) { .words__grid { grid-template-columns: repeat(4, 1fr); } }
 
 /* ---------- 02 Manifesto ---------- */
+.section.manifesto { padding-block: clamp(44px, 6vw, 72px); }
 .manifesto__title {
-  margin-top: 22px;
+  margin-top: 16px;
   font-family: var(--f-display);
   font-weight: 800;
-  font-size: clamp(2.8rem, 7vw, 6.6rem);
-  line-height: .94;
-  letter-spacing: -.05em;
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  line-height: .98;
+  letter-spacing: -.045em;
 }
 .manifesto__title .serif { color: var(--sun); letter-spacing: -.03em; }
 .principles {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0 48px;
-  margin-top: clamp(48px, 7vw, 88px);
+  gap: 0 40px;
+  margin-top: clamp(24px, 3.5vw, 40px);
 }
 .principle {
   display: grid;
   align-content: start;
   gap: 10px;
-  padding: 24px 0 36px;
+  padding: 16px 0 20px;
   border-top: 1px solid var(--line-strong);
 }
 .principle__num { font-family: var(--f-mono); font-size: .78rem; color: var(--text-2); }
 .principle h3 {
-  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-size: clamp(1.2rem, 1.6vw, 1.5rem);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -.03em;
 }
-.principle p { max-width: 36ch; color: var(--text-2); }
+.principle p { max-width: 36ch; color: var(--text-2); font-size: .95rem; }
 .principle:nth-child(2) { --d: .08s; }
 .principle:nth-child(3) { --d: .16s; }
 @media (min-width: 900px) { .principles { grid-template-columns: repeat(3, 1fr); } }
@@ -468,6 +471,11 @@ html[lang="de"] .leaf__name--next { font-size: 12px; }
 .eco-panel__list li { position: relative; padding-left: 26px; }
 .eco-panel__list li::before { content: "↔"; position: absolute; left: 0; color: var(--text-3); }
 .eco-panel__link { justify-self: start; margin-top: 6px; }
+.eco-panel__more { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; font-size: .88rem; }
+/* Who is involved: small role placeholders, no names. */
+.eco-people { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.eco-people li { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 6px; border: 1px dashed var(--text-3); border-radius: var(--r-pill); font-size: .78rem; line-height: 1.3; color: var(--text-2); }
+.eco-people li::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
 @media (min-width: 1100px) { .eco__grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
 
 /* ---------- 04 Connect · learn · meet ---------- */
@@ -709,47 +717,7 @@ html[lang="de"] .leaf__name--next { font-size: 12px; }
   .ai__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
 }
 
-/* ---------- 06 Health: GiGi × YHM ---------- */
-.health { background: var(--paper); }
-.health__grid { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: start; }
-.health__copy { display: grid; gap: 22px; align-content: start; }
-.health__copy .eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
-.steps__item {
-  position: relative;
-  display: grid;
-  gap: 4px;
-  padding: 18px 20px 18px 64px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-l);
-  background: var(--card);
-  counter-increment: step;
-}
-.steps__item::before {
-  content: counter(step);
-  position: absolute;
-  top: 16px;
-  left: 18px;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--p-yhm);
-  color: #ffffff;
-  font-family: var(--f-mono);
-  font-size: .85rem;
-  font-weight: 600;
-}
-.health__actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.health__note { font-size: .88rem; line-height: 1.5; color: var(--text-2); max-width: 62ch; }
-.steps__item strong { font-size: 1.05rem; letter-spacing: -.01em; }
-.steps__item span { color: var(--text-2); }
-@media (min-width: 1000px) {
-  .health__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
-}
-
-/* ---------- 07 Food & Vegan ---------- */
+/* ---------- 06 Food & Vegan ---------- */
 .foodveg { background: var(--paper-2); }
 .foodveg__grid {
   display: grid;
