@@ -3,6 +3,24 @@
 All notable changes to the GiGi Ventures site. Dates are when the change was made.
 The site is plain HTML/CSS/JS with no build step, so there are no version numbers.
 
+## 2026-12-09
+
+### Changed (GiGi Vegan totals: the meat is the focus)
+- **Total food waste card** (A.1, all foods) is smaller and in a muted colour, so the meat numbers below it read first.
+- **Meat is connected, not only shown.** Two dashed connectors now run from the “meat inside” lines of the food bar to the two rows of the meat bar’s key: **lost or wasted — A.1 (77.4 Mt · 23%)** and **consumed — A.2 (≈ 258 Mt · 77%)**. They replace the single arrow that went to the meat total as a whole. Drawn from the real layout (`placeLinks` in `assets/js/glance.js`), in the left gutter, so they hold on phones.
+- **The meat numbers carry the bar’s skin:** the same white diagonal stripes as the meat marker in the bar, in the legend colours (coral for lost or wasted, green for consumed).
+- **Animal lives** (17.97 bn world · 2.76 bn Europe · ≈ 10.5 m Germany) are highlighted in ink, with a link back up to their column title (“↑ Meat lost or wasted”). Flagged with `hi: true` in `assets/data/vegan.js`.
+- German for the new link. Checked in headless Chrome: connectors, highlights and skins render in both languages with no script errors. **Not checked by eye** on a phone or in a real browser.
+
+## 2026-12-08 (wording)
+
+### Changed (hero, words, food overlap, Gigolingo links)
+- **Hero, second paragraph:** no longer “if we really wanted to, everyone could…”. It says “We think humanity could, with the right effort, have vegan food as infrastructure and a job for everyone”, then links “our approach” to **GiGi Food** and **GiGi Job**.
+- **Words section lead:** “Words decide what gets built. A product that calls people “users” and their time “engagement” gets tuned to keep them scrolling. So we started with the words.” (replaces the slot-machine sentence).
+- **Food diagram overlap:** “every bowl is vegan” → “each bowl spares animals”, about the impact, not the product. The headline on the food page (“Every bowl is vegan.”) and the company-page line were not changed.
+- **Gigolingo links** point to `https://www.gigolingo.com` (concept page section and panel, company page, both footers). Note: `www` redirects to `gigolingo.com` (HTTP 301), so visitors end up on the same address.
+- German for all four.
+
 ## 2026-12-08
 
 ### Removed (GiGi × YHM — YourHealthMatch)

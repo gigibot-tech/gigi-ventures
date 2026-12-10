@@ -394,13 +394,25 @@
   };
 
   // The meat of one column: small boxes, the sources as plain footnote numbers (the full line sits in the drill-down)
-  const meatGroup = (items, label, d, fn, used, extra) => {
+  const meatGroup = (items, label, d, fn, used, extra, opts = {}) => {
     const grp = el('div', 'tmeat');
-    grp.appendChild(el('p', 'tmeat__k', label));
+    const k = el('p', 'tmeat__k', label);
+    if (opts.hid) k.id = opts.hid;
+    grp.appendChild(k);
     items.forEach((m) => {
       const box = valueBox({ kind: 'sourced', compactSrc: true, ...m }, d.ui, fn, used);
       box.classList.add('ttile', 'dval--mini');
       if (m.id) box.id = m.id;
+      if (opts.role) box.classList.add(`tmeat__box--${opts.role}`);
+      if (m.hi) {
+        // the highlighted number, linked back up to the title of its column
+        box.classList.add('ttile--hi');
+        if (opts.hid) {
+          const back = el('a', 'tlives__back', `↑ ${label}`);
+          back.href = `#${opts.hid}`;
+          box.appendChild(back);
+        }
+      }
       grp.appendChild(box);
     });
     if (extra) grp.appendChild(extra);
@@ -438,7 +450,7 @@
     if (f.split) {
       const items = list('cbar__list');
       parts.forEach((p) => {
-        const li = el('li');
+        const li = el('li', `tkey__item tkey__item--${p.role}`);
         li.append(hidden(el('span', `cswatch cseg--${p.role}${f.split.est ? ' cseg--est' : ''}`)), el('span', 'cbar__stage', p.name), el('span', 'cbar__val', p.text));
         items.appendChild(li);
       });
@@ -515,25 +527,46 @@
     return col;
   };
 
-  // A dashed line down the left side of a level card: from the "meat inside" lines in the food total
-  // to "Total meat — inside the food" — the meat marker in the bar IS that block. Placed from the real layout.
-  const placeRail = (card) => {
-    const from = card.querySelector('.tinset__item');
-    const to = card.querySelector('[id^="tmeat-"]');
-    if (!from || !to) return;
-    const rail = el('div', 'trail');
-    rail.setAttribute('aria-hidden', 'true');
-    rail.appendChild(el('span', 'trail__tip'));
-    card.appendChild(rail);
+  // Two dashed lines in the left gutter of a level card: from the "meat inside" lines of the food total down to the
+  // two rows of the meat total's key — lost or wasted (A.1) and consumed (A.2). Drawn from the real layout.
+  const placeLinks = (card) => {
+    const NS = 'http://www.w3.org/2000/svg';
+    const pairs = ['wasted', 'consumed'].map((role) => ({
+      role,
+      from: card.querySelector(`.tinset__item--${role}`),
+      to: card.querySelector(`[aria-labelledby^="tmeat-"] .tkey__item--${role}`),
+    })).filter((p) => p.from && p.to);
+    if (!pairs.length) return;
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'tlinks');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    card.appendChild(svg);
     const place = () => {
       const c = card.getBoundingClientRect();
-      const a = from.getBoundingClientRect();
-      const b = to.getBoundingClientRect();
       const pad = parseFloat(getComputedStyle(card).paddingLeft) || 10;
-      const x = Math.max(3, pad / 2 - 1);
-      const ya = a.top + a.height / 2 - c.top;
-      const yb = b.top + b.height / 2 - c.top;
-      rail.style.cssText = `left:${x}px;top:${ya}px;height:${Math.max(yb - ya, 0)}px;--stub-a:${Math.max(a.left - c.left - x, 4)}px;--stub-b:${Math.max(b.left - c.left - x, 4)}px`;
+      svg.setAttribute('width', c.width);
+      svg.setAttribute('height', c.height);
+      svg.setAttribute('viewBox', `0 0 ${c.width} ${c.height}`);
+      svg.textContent = '';
+      pairs.forEach((p) => {
+        const a = p.from.getBoundingClientRect();
+        const b = p.to.getBoundingClientRect();
+        const lane = Math.max(3, pad * (p.role === 'wasted' ? 0.3 : 0.62));
+        const ya = a.top + a.height / 2 - c.top;
+        const yb = b.top + b.height / 2 - c.top;
+        const xa = a.left - c.left;
+        const xb = b.left - c.left - 4;
+        const path = document.createElementNS(NS, 'path');
+        path.setAttribute('class', `tlinks__edge tlinks__edge--${p.role}`);
+        path.setAttribute('d', `M${xa} ${ya} H${lane} V${yb} H${xb}`);
+        const dot = document.createElementNS(NS, 'circle');
+        dot.setAttribute('class', `tlinks__dot tlinks__dot--${p.role}`);
+        dot.setAttribute('cx', xb);
+        dot.setAttribute('cy', yb);
+        dot.setAttribute('r', 3.5);
+        svg.append(path, dot);
+      });
     };
     place();
     if (window.ResizeObserver) new ResizeObserver(place).observe(card);
@@ -555,7 +588,7 @@
       h.id = hid;
 
       // block 1 — all food: the total, its split, the two parts (A.1 | A.2)
-      const duo1 = el('div', 'tduo2');
+      const duo1 = el('div', 'tduo2 tduo2--food');
       duo1.style.setProperty('--rows', 2);
       [['waste', lv.waste, T.heads.waste], ['consumption', lv.consumption, T.heads.consumption]].forEach(([key, part, head]) => {
         const hidc = `tcol-${key}-${lv.geo}`;
@@ -569,11 +602,11 @@
       });
 
       // block 2 — the meat inside it: the same shape, then one drill-down line per column
-      const duo2 = el('div', 'tduo2');
+      const duo2 = el('div', 'tduo2 tduo2--meat');
       duo2.style.setProperty('--rows', 2);
       [['waste', lv.waste, T.heads.meatWaste], ['consumption', lv.consumption, T.heads.meatConsumption]].forEach(([key, part, label]) => {
         const extra = part.species ? speciesInline(d.consumption.species, d, fn, used) : null;
-        duo2.appendChild(column(key, geo, label, [meatGroup(part.meat, label, d, fn, used, extra), drillLine(part.drill, d, geo)]));
+        duo2.appendChild(column(key, geo, label, [meatGroup(part.meat, label, d, fn, used, extra, { role: key, hid: `tmeatk-${key}-${geo}` }), drillLine(part.drill, d, geo)]));
       });
 
       card.append(
@@ -590,7 +623,7 @@
     });
     if (T.foot) wrap.appendChild(el('p', 'tfoot', T.foot));
     root.replaceChildren(wrap, fn.summary(d.ui.sources, used));
-    wrap.querySelectorAll('.tlevel').forEach(placeRail);
+    wrap.querySelectorAll('.tlevel').forEach(placeLinks);
   };
 
   /* ---------- Two levers (vegan.html) ---------- */

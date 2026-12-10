@@ -207,7 +207,7 @@ window.GIGI_DATA.vegan = {
           bar: { kind: 'stage', chain: 'food-world' },
           meat: [
             { id: 'tot-wm-world', value: '52.4 Mt', label: 'edible meat lost', sub: 'World · 2019 · about one sixth of production · + 25.0 Mt inedible parts = 77.4 Mt', src: 'klaura', mark: 'iii', to: '#waste-weight-world', dd: 'weight', at: { gap: true, text: 'at consumption: not published for tonnes — only for animals' } },
-            { id: 'tot-wl-world', value: '17.97 bn', label: 'animal lives lost with the meat', sub: 'World · 2019 · 93.6% chickens', src: 'klaura', mark: 'i', to: '#waste-lives-world', dd: 'lives', at: { text: '26.7% at consumption · 4.80 bn', mark: 'ii' } },
+            { id: 'tot-wl-world', hi: true, value: '17.97 bn', label: 'animal lives lost with the meat', sub: 'World · 2019 · 93.6% chickens', src: 'klaura', mark: 'i', to: '#waste-lives-world', dd: 'lives', at: { text: '26.7% at consumption · 4.80 bn', mark: 'ii' } },
           ],
           drill: [{ dd: 'weight', to: '#waste-weight-world' }, { dd: 'lives', to: '#waste-lives-world' }],
         },
@@ -271,7 +271,7 @@ window.GIGI_DATA.vegan = {
           bar: { kind: 'stage', chain: 'food-europe' },
           meat: [
             { id: 'tot-wm-europe', value: '14.2 Mt', label: 'meat wasted along the whole chain', sub: 'EU-28 · 2011 · a mass model of another year', tags: [{ text: 'Other model', tone: 'rule' }], src: 'jrc', mark: 'v', to: '#waste-weight-europe', dd: 'weight', at: { text: '63.4% at consumption · 9.0 Mt' } },
-            { id: 'tot-wl-europe', value: '2.76 bn', label: 'animal lives lost', sub: 'Europe-43 · 2019 · 15.4% of the world total', src: 'klaura', mark: 'v', to: '#waste-lives-europe', dd: 'lives', at: { gap: true, text: 'at consumption: not in our data yet' } },
+            { id: 'tot-wl-europe', hi: true, value: '2.76 bn', label: 'animal lives lost', sub: 'Europe-43 · 2019 · 15.4% of the world total', src: 'klaura', mark: 'v', to: '#waste-lives-europe', dd: 'lives', at: { gap: true, text: 'at consumption: not in our data yet' } },
           ],
           drill: [{ dd: 'weight', to: '#waste-weight-europe' }, { dd: 'lives', to: '#waste-lives-europe' }],
         },
@@ -333,7 +333,7 @@ window.GIGI_DATA.vegan = {
           meat: [
             { id: 'tot-wm-germany-est', kind: 'scenario', value: '≈ 1.06 Mt', label: 'meat wasted along the whole chain — estimate', sub: 'Germany · 2025 · the EU-28 share (23%) applied to the 4.6 Mt', tags: [{ text: 'Estimate', tone: 'flag' }], mark: 'xvi', to: '#waste-weight-germany', dd: 'weight' },
             { id: 'tot-wm-germany', value: '74.6 kt', label: 'measured: avoidable household waste of meat, sausage & fish', sub: 'households only · other basis: ≈ 125 kt', tags: [{ text: 'Partial indicator', tone: 'flag' }], src: ['gfk', 'thuenen'], mark: 'vii', to: '#waste-weight-germany', dd: 'weight', at: { gap: true, text: 'the rest of the chain: unknown' } },
-            { id: 'tot-wl-germany', value: '≈ 10.5 m', label: 'land animals in household meat waste', sub: 'households only · 85% chickens · fish not counted', tags: [{ text: 'Advocacy source', tone: 'flag' }], src: 'fleischatlas', mark: 'vi', to: '#waste-lives-germany', dd: 'lives' },
+            { id: 'tot-wl-germany', hi: true, value: '≈ 10.5 m', label: 'land animals in household meat waste', sub: 'households only · 85% chickens · fish not counted', tags: [{ text: 'Advocacy source', tone: 'flag' }], src: 'fleischatlas', mark: 'vi', to: '#waste-lives-germany', dd: 'lives' },
           ],
           drill: [{ dd: 'weight', to: '#waste-weight-germany' }, { dd: 'lives', to: '#waste-lives-germany' }],
         },
