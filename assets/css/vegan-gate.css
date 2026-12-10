@@ -69,6 +69,21 @@ html.vegan-locked .vegan-gate {
   color: rgba(243, 240, 232, .76);
 }
 
+.vegan-gate__hint {
+  margin: -8px 0 20px;
+  font-size: .9rem;
+  color: rgba(243, 240, 232, .76);
+}
+
+.vegan-gate__hint code {
+  display: block;
+  margin-top: 4px;
+  color: var(--paper);
+  font-family: var(--f-mono);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
 .vegan-gate__label {
   display: block;
   margin-bottom: 8px;

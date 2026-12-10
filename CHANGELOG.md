@@ -5,9 +5,15 @@ The site is plain HTML/CSS/JS with no build step, so there are no version number
 
 ## 2026-12-09
 
+### Changed (GiGi Vegan gate)
+- The password is now shown on the gate itself, under the prompt, so visitors only have to type it.
+
 ### Changed (GiGi Vegan totals: the meat is the focus)
 - **Total food waste card** (A.1, all foods) is smaller and in a muted colour, so the meat numbers below it read first.
 - **Meat is connected, not only shown.** Two dashed connectors now run from the “meat inside” lines of the food bar to the two rows of the meat bar’s key: **lost or wasted — A.1 (77.4 Mt · 23%)** and **consumed — A.2 (≈ 258 Mt · 77%)**. They replace the single arrow that went to the meat total as a whole. Drawn from the real layout (`placeLinks` in `assets/js/glance.js`), in the left gutter, so they hold on phones.
+- **The green connector (consumed — A.2) runs over the right side** of the card, ending at the value of the A.2 row; the coral one (lost or wasted — A.1) stays on the left.
+- **Europe: the estimate bars no longer show black.** The meat marker inside an estimate segment was ink (black); it now takes the part’s own colour (coral for lost or wasted, green for consumed). The estimate meat bars get the same stripes as their boxes, in the lighter estimate tints.
+- **The meat bar (both parts, and their key swatches) now has the same stripes as the meat boxes under it**; before, only the boxes had them.
 - **The meat numbers carry the bar’s skin:** the same white diagonal stripes as the meat marker in the bar, in the legend colours (coral for lost or wasted, green for consumed).
 - **Animal lives** (17.97 bn world · 2.76 bn Europe · ≈ 10.5 m Germany) are highlighted in ink, with a link back up to their column title (“↑ Meat lost or wasted”). Flagged with `hi: true` in `assets/data/vegan.js`.
 - German for the new link. Checked in headless Chrome: connectors, highlights and skins render in both languages with no script errors. **Not checked by eye** on a phone or in a real browser.

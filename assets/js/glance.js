@@ -527,8 +527,8 @@
     return col;
   };
 
-  // Two dashed lines in the left gutter of a level card: from the "meat inside" lines of the food total down to the
-  // two rows of the meat total's key — lost or wasted (A.1) and consumed (A.2). Drawn from the real layout.
+  // Two dashed lines from the "meat inside" lines of the food total down to the two rows of the meat total's key:
+  // lost or wasted (A.1, coral) down the left side, consumed (A.2, green) over the right side. Drawn from the real layout.
   const placeLinks = (card) => {
     const NS = 'http://www.w3.org/2000/svg';
     const pairs = ['wasted', 'consumed'].map((role) => ({
@@ -552,14 +552,29 @@
       pairs.forEach((p) => {
         const a = p.from.getBoundingClientRect();
         const b = p.to.getBoundingClientRect();
-        const lane = Math.max(3, pad * (p.role === 'wasted' ? 0.3 : 0.62));
         const ya = a.top + a.height / 2 - c.top;
         const yb = b.top + b.height / 2 - c.top;
-        const xa = a.left - c.left;
-        const xb = b.left - c.left - 4;
+        let d;
+        let xb;
+        if (p.role === 'consumed') {
+          // green: over the right side — out of the end of the "meat inside" line, down the right gutter, back in to the end of the A.2 row
+          const t = (p.from.lastElementChild || p.from).getBoundingClientRect();
+          const v = (p.to.querySelector('.cbar__val') || p.to).getBoundingClientRect();
+          const padR = parseFloat(getComputedStyle(card).paddingRight) || 10;
+          const lane = c.width - Math.max(3, padR * 0.45);
+          const xa = t.right - c.left + 6;
+          xb = v.right - c.left + 6;
+          d = `M${xa} ${ya} H${lane} V${yb} H${xb}`;
+        } else {
+          // coral: down the left gutter to the A.1 row
+          const lane = Math.max(3, pad * 0.3);
+          const xa = a.left - c.left;
+          xb = b.left - c.left - 4;
+          d = `M${xa} ${ya} H${lane} V${yb} H${xb}`;
+        }
         const path = document.createElementNS(NS, 'path');
         path.setAttribute('class', `tlinks__edge tlinks__edge--${p.role}`);
-        path.setAttribute('d', `M${xa} ${ya} H${lane} V${yb} H${xb}`);
+        path.setAttribute('d', d);
         const dot = document.createElementNS(NS, 'circle');
         dot.setAttribute('class', `tlinks__dot tlinks__dot--${p.role}`);
         dot.setAttribute('cx', xb);

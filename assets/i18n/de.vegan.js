@@ -7,6 +7,7 @@ window.GIGI_DICT = Object.assign(window.GIGI_DICT || {}, {
   "This section needs commitment.": "Dieser Abschnitt erfordert Engagement.",
   "Enter the password to continue.": "Geben Sie das Passwort ein, um fortzufahren.",
   "Password": "Passwort",
+  "The password:": "Das Passwort:",
   "That password didn’t match. Try again.": "Dieses Passwort stimmte nicht überein. Versuchen Sie es erneut.",
   "Continue <span class=\"btn__arrow\" aria-hidden=\"true\">→</span>": "Weiter <span class=\"btn__arrow\" aria-hidden=\"true\">→</span>",
   "Waste": "Abfall",

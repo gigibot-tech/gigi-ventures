@@ -1943,7 +1943,8 @@ a.ddchip:hover { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--dd); }
 .cseg--wasted.cseg--est { color: var(--waste); background: color-mix(in srgb, var(--waste) 28%, var(--card)); }
 .cseg--consumed.cseg--est { color: var(--consumed); background: color-mix(in srgb, var(--consumed) 24%, var(--card)); }
 .cswatch.cseg--est { border-width: 1.5px; }
-.cseg--est .cseg__meat { border-color: var(--ink); background: repeating-linear-gradient(135deg, var(--ink) 0 2px, transparent 2px 4px); }
+/* an estimate’s meat marker takes the part’s own colour (coral or green), not black */
+.cseg--est .cseg__meat { border-color: currentColor; background: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 4px); }
 .tcheck--est { border-style: dashed; }
 .tcheck--est .tcheck__badge { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--text-2); }
 
@@ -2036,4 +2037,20 @@ a.ddchip:hover { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--dd); }
 .tlinks__edge--consumed { stroke: var(--consumed); }
 .tlinks__dot--wasted { fill: var(--waste); }
 .tlinks__dot--consumed { fill: var(--consumed); }
+
+/* ---- Totals: the meat bar (and its key swatches) wear the same stripe skin as the meat boxes under it ---- */
+[aria-labelledby^="tmeat-"] .cseg--wasted:not(.cseg--est) {
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .42) 0 2px, transparent 2px 4px), var(--waste);
+}
+[aria-labelledby^="tmeat-"] .cseg--consumed:not(.cseg--est) {
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .3) 0 2px, transparent 2px 4px), var(--consumed);
+}
+
+/* estimate bars in the meat total: same stripes as the boxes, in the lighter estimate tints */
+[aria-labelledby^="tmeat-"] .cseg--wasted.cseg--est {
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--waste) 55%, transparent) 0 2px, transparent 2px 4px), color-mix(in srgb, var(--waste) 28%, var(--card));
+}
+[aria-labelledby^="tmeat-"] .cseg--consumed.cseg--est {
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--consumed) 55%, transparent) 0 2px, transparent 2px 4px), color-mix(in srgb, var(--consumed) 24%, var(--card));
+}
 
