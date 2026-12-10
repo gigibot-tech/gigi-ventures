@@ -230,7 +230,7 @@
         name: 'Gigolingo', cat: 'Learn · languages · first leaf', color: 'var(--p-lingo)',
         text: 'Learn languages through the songs you love first, then videos and articles — Japanese, Korean, Chinese, Spanish, French, German, Italian, Turkish and more.',
         links: ['GiGi Social — the words you’re learning show up where you read', 'GiGi AI — readings and voice practice on your device (concept)'],
-        href: 'https://gigolingo.com', cta: 'gigolingo.com ↗', external: true,
+        href: 'https://www.gigolingo.com', cta: 'gigolingo.com ↗', external: true,
       },
       some: {
         name: 'GiGi × 4some', cat: 'Meet · real-life meetups · uses AI', color: 'var(--p-some)',
