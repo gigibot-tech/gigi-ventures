@@ -1,6 +1,6 @@
 # GiGi Ventures — website v2 (static HTML)
 
-Five pages, no build step, no framework, no cookies, no trackers. Fonts come from Bunny Fonts (EU, no logging).
+Five pages, no build step, no framework, no cookies, no trackers. Fonts are self-hosted (assets/fonts, assets/css/fonts.css), so no request goes to a third party.
 
 | Page | What it is |
 | --- | --- |

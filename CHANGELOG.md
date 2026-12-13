@@ -3,6 +3,23 @@
 All notable changes to the GiGi Ventures site. Dates are when the change was made.
 The site is plain HTML/CSS/JS with no build step, so there are no version numbers.
 
+## 2026-12-13
+
+### Changed (fonts are self-hosted)
+- The four font families (Bricolage Grotesque, Inter Tight, Instrument Serif, JetBrains Mono; latin and latin-ext, woff2) now live in `assets/fonts/` and load through `assets/css/fonts.css`. No page contacts fonts.bunny.net any more, so the privacy text no longer needs a third-party fonts section.
+
+### Added (legal notice and privacy)
+- New page `legal.html` (EN/DE, `#impressum` and `#datenschutz`), linked from every footer instead of the empty `#` links. The Impressum names Andrea Rachetta as the person who runs the site (GiGi Ventures is a project, not a company); the address is Schützenstraße 42, 40211 Düsseldorf. The privacy text covers Netlify hosting and logs, the two browser storage keys and e-mail contact. The page is `noindex`.
+
+### Added (company page: interns and working students)
+- Seven future roles now say “Intern / working student welcome” (React Native Engineer, Product Designer, Wellbeing Signals Researcher, Outreach & Job Advisor, Employer Partnerships Manager, Evidence & Impact Analyst, Language Content Curator), and there is a filter for them.
+
+### Changed (concept page: the leaf descriptions)
+- **Gigolingo is about media, songs included:** “the media you consume anyway — songs, videos, articles, posts”; the words and posts you read can become lessons in your target language. Same wording in the tree panel, the apps section and the hero line.
+- **4some:** the descriptions say the official app is on the App Store and also on Google Play (the link stays the homepage, 4some.social; no direct App Store link yet).
+- **GiGi Social ↔ Gigolingo / 4some** now say what the link does (“lessons in your target language”, “a plan to meet”).
+- **Looser connections are grouped, smaller and in italics** under “A looser fit” (`loose` in `assets/js/concept.js`): Social → DaySaver, the kitchen, campaigns and supporting institutions; Food → Social; DaySaver → Vegan; iDO → Social.
+
 ## 2026-12-09
 
 ### Changed (GiGi Vegan gate)

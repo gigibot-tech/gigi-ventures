@@ -223,18 +223,19 @@
       social: {
         name: 'GiGi Social', cat: 'Connect · one calm feed · in design', color: 'var(--p-social)',
         text: 'One calm feed for the people you chose. It ends, it explains itself — and the other leaves can share into it.',
-        links: ['Gigolingo — the words you learn show up where you read', 'GiGi × 4some — a good conversation can become a plan', 'GiGi Food — the kitchen posts when it’s open'],
+        links: ['Gigolingo — the words and posts you read can become lessons in your target language', 'GiGi × 4some — a good conversation can become a plan to meet'],
+        loose: ['GiGi × DaySaver — what people eat can be shared as a post', 'GiGi Food — the kitchen can say when it’s open', 'Campaigns and supporting institutions — how they are going, in general'],
         href: '#social', cta: 'More below ↓',
       },
       lingo: {
         name: 'Gigolingo', cat: 'Learn · languages · first leaf', color: 'var(--p-lingo)',
-        text: 'Learn languages through the songs you love first, then videos and articles — Japanese, Korean, Chinese, Spanish, French, German, Italian, Turkish and more.',
-        links: ['GiGi Social — the words you’re learning show up where you read', 'GiGi AI — readings and voice practice on your device (concept)'],
+        text: 'Learn languages from the media you consume anyway — songs, videos, articles, posts. The words you meet there can be turned into lessons for your target language — Japanese, Korean, Chinese, Spanish, French, German, Italian, Turkish and more.',
+        links: ['GiGi Social — the words and posts you read can become lessons in your target language', 'GiGi AI — readings and voice practice on your device (concept)'],
         href: 'https://www.gigolingo.com', cta: 'gigolingo.com ↗', external: true,
       },
       some: {
         name: 'GiGi × 4some', cat: 'Meet · real-life meetups · uses AI', color: 'var(--p-some)',
-        text: 'Small meetups, four people at a time. An AI helps with the planning, so people can just meet — and the only number that counts is whether the meetup happened.',
+        text: 'Small meetups, four people at a time. An AI helps with the planning, so people can just meet — and the only number that counts is whether the meetup happened. The official app is on the App Store and also on Google Play.',
         links: ['GiGi Social — a good conversation can become a plan', 'GiGi AI — could keep that planning on your device (an idea, not a feature)'],
         people: ['Business co-founder', 'CTO'],
         href: 'https://4some.social/', cta: 'Official app ↗', external: true,
@@ -250,13 +251,15 @@
       ido: {
         name: 'iDO × GiGi', cat: 'AI · partner', color: 'var(--p-ido)',
         text: 'Never lose a startup idea again: capture it by voice, see its potential, follow a lean-startup path and find European funding.',
-        links: ['GiGi Social — share progress with the people you chose', 'GiGi AI — side by side on the AI branch'],
+        links: ['GiGi AI — side by side on the AI branch'],
+        loose: ['GiGi Social — share progress with the people you chose'],
         people: ['CEO'],
         href: 'https://idoapp.eu', cta: 'idoapp.eu ↗', external: true,
       },      food: {
         name: 'GiGi Food', cat: 'Food · real-world project · vegan', color: 'var(--p-food)',
         text: 'An idea that starts with a €500 grain cooker: basic meals as infrastructure — free where needed, self-financing by design, and every bowl is vegan.',
-        links: ['GiGi Vegan — the facts behind the menu', 'GiGi Social — the kitchen posts when it’s open'],
+        links: ['GiGi Vegan — the facts behind the menu'],
+        loose: ['GiGi Social — a place to say when the kitchen is open'],
         href: 'food.html', cta: 'Open GiGi Food →',
       },
       vegan: {
@@ -268,7 +271,8 @@
       daysaver: {
         name: 'GiGi × DaySaver', cat: 'Food · calorie & food tracking · partner · concept', color: 'var(--p-daysaver)',
         text: 'Food tracking without the homework. Research on diet apps keeps finding the same things: logging takes too long, the numbers overwhelm, and the feedback feels like a verdict. The concept answers with a photo, a plain explanation and no scores — and no punishment if you log it later.',
-        links: ['GiGi Vegan — plant-based by default for people who eat that way', 'GiGi AI — the photo step could use it on the device later (an idea, not a feature)'],
+        links: ['GiGi AI — the photo step could use it on the device later (an idea, not a feature)'],
+        loose: ['GiGi Vegan — plant-based by default for people who eat that way'],
         href: 'mailto:contact@gigolingo.com?subject=GiGi%20%C3%97%20DaySaver', cta: 'Ask about DaySaver ↗',
       },
       job: {
@@ -292,6 +296,8 @@
     const textEl = $('[data-eco-text]', panel);
     const listEl = $('[data-eco-list]', panel);
     const linkEl = $('[data-eco-link]', panel);
+    const looseEl = $('[data-eco-loose]', panel);
+    const looseH = $('[data-eco-loose-h]', panel);
     const moreEl = $('[data-eco-more]', panel);
     const peopleH = $('[data-eco-people-h]', panel);
     const peopleEl = $('[data-eco-people]', panel);
@@ -311,6 +317,11 @@
       textEl.textContent = d.text;
       listEl.textContent = '';
       d.links.forEach((t) => listEl.appendChild(make('li', null, t)));
+      // Connections that fit less well are kept together, smaller and in italics, so they do not pass as equals.
+      looseEl.textContent = '';
+      (d.loose || []).forEach((t) => looseEl.appendChild(make('li', null, t)));
+      looseEl.hidden = !d.loose;
+      looseH.hidden = !d.loose;
       // Small placeholders for who is involved: roles only, no names, and only where we have them.
       peopleEl.textContent = '';
       (d.people || []).forEach((r) => peopleEl.appendChild(make('li', null, r)));

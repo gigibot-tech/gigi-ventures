@@ -7,7 +7,7 @@
 
 # Security headers for every page.
 # No Content-Security-Policy beyond frame-ancestors: the pages use small inline scripts and
-# styles, and fonts come from fonts.bunny.net — a stricter CSP needs hashes/nonces first.
+# styles, and fonts are hosted on the site — a stricter CSP needs hashes/nonces first.
 [[headers]]
   for = "/*"
   [headers.values]

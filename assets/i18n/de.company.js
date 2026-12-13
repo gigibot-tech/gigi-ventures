@@ -87,6 +87,8 @@ window.GIGI_DICT = Object.assign(window.GIGI_DICT || {}, {
   "Founding Full-Stack Engineer <span class=\"tag\">Future</span>": "Gründung des Full-Stack-Ingenieurs <span class=\"tag\">Zukunft</span>",
   "Berlin or remote (EU)": "Berlin oder abgelegen (EU)",
   "Full-time": "Vollzeit",
+  "Intern / working student welcome": "Praktikum / Werkstudent:in willkommen",
+  "Intern / working student": "Praktikum / Werkstudent:in",
   "Build the first version of a social network that ends: finite feeds, a ranking anyone can understand, and wellbeing signals that stay on the device.": "Erstellen Sie die erste Version eines sozialen Netzwerks, das endet: endliche Feeds, ein Ranking, das jeder verstehen kann, und Wohlfühlsignale, die auf dem Gerät bleiben.",
   "What you’ll do": "Was Sie tun werden",
   "Ship the GiGi Social web app end to end (TypeScript, Next.js, Postgres).": "Versenden Sie die GiGi Social-Web-App durchgängig (TypeScript, Next.js, Postgres).",
@@ -218,7 +220,7 @@ window.GIGI_DICT = Object.assign(window.GIGI_DICT || {}, {
   "Legal": "Legal",
   "Impressum": "Impressum",
   "Datenschutz": "Datenschutz",
-  "No cookies. No trackers. Fonts via Bunny Fonts (EU).": "Keine Kekse. Keine Tracker. Schriftarten über Bunny Fonts (EU).",
+  "No cookies. No trackers. Fonts hosted on this site.": "Keine Cookies. Keine Tracker. Schriften liegen auf dieser Website.",
   // GiGi Job: roles, volunteers, filters
   "future roles* — register your interest": "künftige Stellen* – Interesse anmelden",
   "Work": "Arbeit",
@@ -358,7 +360,7 @@ window.GIGI_DICT = Object.assign(window.GIGI_DICT || {}, {
   "Official app <span aria-hidden=\"true\">↗</span>": "Offizielle App <span aria-hidden=\"true\">↗</span>",
   "Google Play <span aria-hidden=\"true\">↗</span>": "Google Play <span aria-hidden=\"true\">↗</span>",
   "Open-source beta <span aria-hidden=\"true\">↗</span>": "Open-Source-Beta <span aria-hidden=\"true\">↗</span>",
-  "Small real-life meetups, four people at a time. An AI helps with the planning, so people can just meet.": "Kleine Treffen im echten Leben, vier Menschen auf einmal. Eine KI hilft bei der Planung, damit sich die Menschen einfach treffen können.",
+  "Small real-life meetups, four people at a time. An AI helps with the planning, so people can just meet. The official app is on the App Store and also on Google Play.": "Kleine Treffen im echten Leben, vier Menschen auf einmal. Eine KI hilft bei der Planung, damit sich die Menschen einfach treffen können. Die offizielle App ist im App Store und auch bei Google Play.",
   // restored: still used on the page (the removal matched too widely)
   "Concept <span aria-hidden=\"true\">→</span>": "Konzept <span aria-hidden=\"true\">→</span>",
   "GiGi Ventures designs, builds and grows products that respect people’s time: GiGi Social, Gigolingo, GiGi × 4some, GiGi AI on your device, iDO × GiGi, GiGi × DaySaver (food tracking), and the GiGi Food, GiGi Vegan and GiGi Job projects.": "GiGi Ventures entwirft, baut und entwickelt Produkte weiter, die die Zeit der Menschen respektieren: GiGi Social, Gigolingo, GiGi × 4some, GiGi AI auf Ihrem Gerät, iDO × GiGi, GiGi × DaySaver (Lebensmittelverfolgung) sowie die Projekte GiGi Food, GiGi Vegan und GiGi Job.",

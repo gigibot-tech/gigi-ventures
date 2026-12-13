@@ -10,9 +10,7 @@
   <meta property="og:title" content="GiGi Ventures — Technology that lets you go">
   <meta property="og:description" content="Big Tech is built to keep you. We build technology that lets you go. One ecosystem, grown bottom-up in Europe.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <!-- Fonts from Bunny Fonts: EU-hosted, no logging, no cookies (GDPR-friendly drop-in for Google Fonts). -->
-  <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
-  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:400,500,600,700,800|instrument-serif:400,400i|jetbrains-mono:400,500&display=swap">
+  <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/concept.css">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
@@ -97,7 +95,7 @@
         </button>
         <p class="sr-only" aria-live="polite" data-hero-live></p>
         <p class="hero__sub">We build technology <span class="serif">that lets you go.</span></p>
-        <p class="hero__lead"><strong>GiGi Social</strong>: a healthier social network; <strong>Gigolingo</strong>: languages, starting with the songs you love; <strong>GiGi × 4some</strong>: meeting people organically, so meetups actually happen; <strong>GiGi AI</strong>: an AI that stays on your phone.</p>
+        <p class="hero__lead"><strong>GiGi Social</strong>: a healthier social network; <strong>Gigolingo</strong>: languages from the media you consume, songs included; <strong>GiGi × 4some</strong>: meeting people organically, so meetups actually happen; <strong>GiGi AI</strong>: an AI that stays on your phone.</p>
         <p class="hero__lead hero__lead--more">Big companies can build apps like these. We also go after the ethical problems. We think humanity could, with the right effort, have vegan food as infrastructure and a job for everyone. See our approach with <a class="link" href="food.html">GiGi Food</a> and <a class="link" href="job.html">GiGi Job</a>. One venture, one ecosystem, growing bottom-up in Europe — trying to do exactly that.</p>
         <div class="hero__actions">
           <a class="btn btn--paper" href="#ecosystem">See the ecosystem <span class="btn__arrow btn__arrow--down" aria-hidden="true">↓</span></a>
@@ -339,9 +337,14 @@
             <p class="eco-panel__text" data-eco-text>One calm feed for the people you chose. It ends, it explains itself — and the other leaves can share into it.</p>
             <p class="eco-panel__h">In the ecosystem</p>
             <ul class="eco-panel__list" role="list" data-eco-list>
-              <li>Gigolingo — the words you learn show up where you read</li>
-              <li>GiGi × 4some — a good conversation can become a plan</li>
-              <li>GiGi Food — the kitchen posts when it’s open</li>
+              <li>Gigolingo — the words and posts you read can become lessons in your target language</li>
+              <li>GiGi × 4some — a good conversation can become a plan to meet</li>
+            </ul>
+            <p class="eco-panel__h eco-panel__h--loose" data-eco-loose-h>A looser fit</p>
+            <ul class="eco-panel__list eco-panel__list--loose" role="list" data-eco-loose>
+              <li>GiGi × DaySaver — what people eat can be shared as a post</li>
+              <li>GiGi Food — the kitchen can say when it’s open</li>
+              <li>Campaigns and supporting institutions — how they are going, in general</li>
             </ul>
             <p class="eco-panel__h" data-eco-people-h hidden>People involved · placeholders</p>
             <ul class="eco-people" role="list" data-eco-people hidden></ul>
@@ -396,7 +399,7 @@
                 <span class="trio__dot" aria-hidden="true"></span>
                 <div>
                   <h3>Gigolingo <span class="status status--live">Live concept</span></h3>
-                  <p>Languages through the songs you love first, then videos and articles — Japanese, Korean, Chinese, Spanish, French, German, Italian, Turkish and more.</p>
+                  <p>Languages from the media you consume anyway — songs, videos, articles, posts. The words you meet there become lessons for your target language — Japanese, Korean, Chinese, Spanish, French, German, Italian, Turkish and more.</p>
                   <p class="trio__links"><a class="link" href="https://www.gigolingo.com" target="_blank" rel="noopener">gigolingo.com <span aria-hidden="true">↗</span></a> <a class="link" href="mailto:contact@gigolingo.com">contact@gigolingo.com</a></p>
                 </div>
               </li>
@@ -404,7 +407,7 @@
                 <span class="trio__dot" aria-hidden="true"></span>
                 <div>
                   <h3>GiGi × 4some <span class="status status--live">Beta</span> <span class="status">Uses AI</span></h3>
-                  <p>Small real-life meetups, four people at a time. An AI helps with the planning, so people can just meet.</p>
+                  <p>Small real-life meetups, four people at a time. An AI helps with the planning, so people can just meet. The official app is on the App Store and also on Google Play.</p>
                   <p class="trio__links"><a class="link" href="https://4some.social/" target="_blank" rel="noopener">Official app <span aria-hidden="true">↗</span></a> <a class="link" href="https://play.google.com/store/apps/details?id=social.foursome.app" target="_blank" rel="noopener">Google Play <span aria-hidden="true">↗</span></a> <a class="link" href="https://0some.netlify.app" target="_blank" rel="noopener">Open-source beta <span aria-hidden="true">↗</span></a></p>
                 </div>
               </li>
@@ -632,7 +635,7 @@
         </div>
         <div>
           <p class="footer__h">This site</p>
-          <p class="footer__small">No cookies. No trackers. No ads. Fonts served by Bunny Fonts from the EU.</p>
+          <p class="footer__small">No cookies. No trackers. No ads. Fonts hosted on this site.</p>
         </div>
       </div>
 
@@ -640,7 +643,7 @@
 
       <div class="footer__legal">
         <span>© <span data-year>2026</span> GiGi Ventures</span>
-        <span><a href="#">Impressum</a> · <a href="#">Datenschutz</a></span>
+        <span><a href="legal.html#impressum">Impressum</a> · <a href="legal.html#datenschutz">Datenschutz</a></span>
         <span>Made in Europe, for people.</span>
       </div>
     </div>

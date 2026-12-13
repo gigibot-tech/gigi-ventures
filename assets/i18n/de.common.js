@@ -42,7 +42,7 @@ window.GIGI_DICT = Object.assign(window.GIGI_DICT || {}, {
   "Projects": "Projekte",
   "Company page": "Unternehmensseite",
   "This site": "Diese Seite",
-  "No cookies. No trackers. No ads. Fonts served by Bunny Fonts from the EU.": "Keine Kekse. Keine Tracker. Keine Werbung. Von Bunny Fonts aus der EU bereitgestellte Schriftarten.",
+  "No cookies. No trackers. No ads. Fonts hosted on this site.": "Keine Cookies. Keine Tracker. Keine Werbung. Schriften liegen auf dieser Website.",
   "© <span data-year=\"\">2026</span> GiGi Ventures": "© <span data-year=\"\">2026</span> GiGi Ventures",
   "<a href=\"#\">Impressum</a> · <a href=\"#\">Datenschutz</a>": "<a href=\"#\">Impressum</a> · <a href=\"#\">Datenschutz</a>",
   "Made in Europe, for people.": "Hergestellt in Europa, für Menschen.",

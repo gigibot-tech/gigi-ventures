@@ -470,6 +470,9 @@ html[lang="de"] .leaf__name--next { font-size: 12px; }
 .eco-panel__list { display: grid; gap: 8px; }
 .eco-panel__list li { position: relative; padding-left: 26px; }
 .eco-panel__list li::before { content: "↔"; position: absolute; left: 0; color: var(--text-3); }
+.eco-panel__list--loose { gap: 4px; font-size: .84rem; font-style: italic; color: var(--text-2); }
+.eco-panel__list--loose li::before { content: "~"; font-style: normal; }
+.eco-panel__h--loose { margin-top: 0; }
 .eco-panel__link { justify-self: start; margin-top: 6px; }
 .eco-panel__more { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; font-size: .88rem; }
 /* Who is involved: small role placeholders, no names. */
