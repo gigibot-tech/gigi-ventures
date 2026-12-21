@@ -136,6 +136,33 @@ window.GIGI_DATA.vegan = {
       short: 'FAO food loss',
       label: 'FAO food loss and waste page — 13.2% of food is lost after harvest and before the retail stage (UNEP’s waste figures start at retail); a different model',
     },
+    fao2011: {
+      short: 'FAO 2011',
+      label: 'Gustavsson et al. 2011, FAO — global food losses and food waste: about 60.7 Mt of meat lost or wasted; in industrialised regions, consumption is about half of meat loss and waste',
+    },
+    wri: {
+      short: 'WRI',
+      label: 'World Resources Institute, based on FAO 2011 — meat is about 4% of global food loss and waste by weight (1.3 bn t)',
+    },
+  },
+
+  // Top of the page: two world numbers the sources leave open, with our approximation beside the published gap.
+  approx: {
+    boxes: [
+      {
+        id: 'approx-consumption', kind: 'scenario', value: '≈ 20–40 Mt',
+        label: 'meat lost or wasted at consumption — our scenario',
+        sub: 'World · carcass weight · about a quarter to a half of the 77.4 Mt. The 26.7% counts animals, not kilos. In the EU-28 mass model, 9.0 of 14.2 Mt are at consumption; the world share sits lower, because more meat is lost upstream outside the rich regions.',
+        tags: [{ text: 'Estimate', tone: 'flag' }], src: ['model', 'klaura', 'jrc', 'fao2011'],
+      },
+      {
+        id: 'approx-share', value: '≈ 4%',
+        label: 'meat’s share of global food loss and waste, by weight',
+        sub: 'Older figure: WRI, based on FAO 2011, of 1.3 bn t. UNEP’s 1.05 bn t in 2022 is not split by product, so that share stays unreported.',
+        src: 'wri',
+      },
+    ],
+    foot: '77.4 Mt divided by 1.05 bn t is not this share: the meat figure is the whole chain in 2019, the food figure is retail to households in 2022.',
   },
 
 
@@ -144,6 +171,8 @@ window.GIGI_DATA.vegan = {
   //   consumed A.2 on the RIGHT — and a check: do the two parts add up to it?), dashed lines down to the two parts below.
   //     block 1 · all food (`food` → `waste.tile` | `consumption.tile`)      block 2 · the meat inside it (`meat` → `waste.meat` | `consumption.meat`)
   //   A zoom row joins one level to the next. Connectors never carry a ratio: between models they only say "zoom" or "other year".
+  //   food.inset: the meat inside each part of the food bar. `mt` sets the mark length; the two marks on one level share that meat scale.
+  //   They are not a share of the food bar — food and meat are other models and years, and meat’s share of all food is not reported.
   //   The other-year / other-model version of a total is one slim line inside its box (↳ ≠ other year …).
   //   bar.kind "stage": before the plate | at consumption, taken from `chain.bars[bar.chain]`.  Meat per person a year lives in C.
   totals: {
@@ -160,9 +189,10 @@ window.GIGI_DATA.vegan = {
     levels: [
       {
         geo: 'world',
+        scale: { food: 5500, foodWaste: 1050, meat: 335, meatWaste: 77.4 },
         zoom: { text: 'zoom into Europe — the same measures, one level closer', label: 'Zoom from World into Europe', mark: 'xi' },
         food: {
-          inset: { note: 'Meat is drawn inside as a marker, not to scale: meat’s share of all food is not reported, and the meat numbers are other models and years.', wasted: { text: '77.4 Mt meat lost or wasted · 17.97 bn animal lives' }, consumed: { text: '≈ 258 Mt meat consumed' } },
+          inset: { note: 'The two meat marks share one scale: the longer mark is the larger meat amount. Meat’s share of all food is not reported, and the meat numbers are other models and years.', wasted: { mt: 77.4, text: '77.4 Mt meat lost or wasted · 17.97 bn animal lives' }, consumed: { mt: 258, text: '≈ 258 Mt meat consumed' } },
           tile: {
             id: 'tot-food-world', kind: 'scenario', value: '≈ 5.5 bn t',
             label: 'food available to consumers',
@@ -224,9 +254,10 @@ window.GIGI_DATA.vegan = {
       },
       {
         geo: 'europe',
+        scale: { food: 219, foodWaste: 57.5, meat: 61.7, meatWaste: 14.2 },
         zoom: { text: 'zoom into Germany — the same measures, one level closer', label: 'Zoom from Europe into Germany' },
         food: {
-          inset: { note: 'Meat is drawn inside as a marker, not to scale: meat’s share of all food is not reported, and the meat numbers are other models and years.', wasted: { text: '14.2 Mt meat wasted · 2.76 bn animal lives' }, consumed: { text: '47.5 Mt meat consumed' } },
+          inset: { note: 'The two meat marks share one scale: the longer mark is the larger meat amount. Meat’s share of all food is not reported, and the meat numbers are other models and years.', wasted: { mt: 14.2, text: '14.2 Mt meat wasted · 2.76 bn animal lives' }, consumed: { mt: 47.5, text: '47.5 Mt meat consumed' } },
           tile: {
             id: 'tot-food-europe', kind: 'scenario', value: '≈ 219 Mt',
             label: 'food available to consumers — estimate',
@@ -285,8 +316,9 @@ window.GIGI_DATA.vegan = {
       },
       {
         geo: 'germany',
+        scale: { food: 47.6, foodWaste: 10.8, meat: 4.6, meatWaste: 1.06 },
         food: {
-          inset: { note: 'Meat is drawn inside as a marker, not to scale: meat’s share of all food is not reported, and the meat numbers are other models and years.', wasted: { text: '≈ 1.06 Mt meat wasted (estimate; 74.6 kt measured in households) · ≈ 10.5 m animal lives' }, consumed: { text: '≈ 3.54 Mt meat consumed (estimate)' } },
+          inset: { note: 'The two meat marks share one scale: the longer mark is the larger meat amount. Meat’s share of all food is not reported, and the meat numbers are other models and years.', wasted: { mt: 1.06, text: '≈ 1.06 Mt meat wasted (estimate; 74.6 kt measured in households) · ≈ 10.5 m animal lives' }, consumed: { mt: 3.54, text: '≈ 3.54 Mt meat consumed (estimate)' } },
           tile: {
             id: 'tot-food-germany', kind: 'scenario', value: '≈ 47.6 Mt',
             label: 'food available to consumers — estimate',
@@ -365,7 +397,7 @@ window.GIGI_DATA.vegan = {
             note: 'Meat’s share of the food waste: not reported.',
             items: [
               { bar: 'food-world' },
-              { box: { kind: 'gap', tag: 'Not published', value: 'Unknown', label: 'meat weight lost at consumption — the stage split is published for animals, not for mass', sub: 'World · 2019 · Klaura' } },
+              { box: { kind: 'gap', tag: 'Not published', value: 'Unknown', label: 'meat weight lost at consumption — the stage split is published for animals, not for mass', sub: 'World · 2019 · Klaura', link: { href: '#approx', label: 'Our scenario: ≈ 20–40 Mt' } } },
             ],
             drills: [],
           },

@@ -3,6 +3,26 @@
 All notable changes to the GiGi Ventures site. Dates are when the change was made.
 The site is plain HTML/CSS/JS with no build step, so there are no version numbers.
 
+## 2026-12-21
+
+### Changed (GiGi Vegan: meat is hatched, marks follow the bar)
+- Meat bars, swatches, species and per-person bars are hatched, and meat blocks carry a light hatch in the background. Food bars stay solid.
+- The Fleisch-drin marks follow the bar width, so the consumed mark stays a short marker and both marks keep their meat ratio when Größenbezug shortens a bar. A pair that no longer fits its segments is hidden; the numbers stay in the lines above.
+- Größenbezug draws the true share of the reference level, and the Europe meat-waste bar shrinks with the other meat bars.
+
+
+### Added (GiGi Vegan: Relation, bars to one level’s size)
+- Each level — World, Europe, Germany — has a **Relation** button. Pressed, the bar charts on the levels after it are drawn to that level’s size: food, food waste and meat, each against the same measure. A shorter bar is a size comparison, not a share; the levels use different scopes and years. Press the button again to return every bar to full width.
+
+### Fixed (GiGi Vegan: German unit “Mt”)
+- The standalone unit “Mt” was translated as “Berg”. It now reads “Mio. t”.
+
+### Added (GiGi Vegan: two world gaps, approximated)
+- At the top of the page, two boxes: **≈ 20–40 Mt** meat lost or wasted at consumption (our scenario: about a quarter to a half of the 77.4 Mt; the 26.7% counts animals, not kilos) and **≈ 4%** meat’s share of global food loss and waste by weight (WRI, based on FAO 2011). The published gaps stay gaps. New sources [19] FAO 2011 and [20] WRI.
+
+### Changed (GiGi Vegan: meat marks on the food bar)
+- The hatched meat marks inside the food bar were the same length in the wasted and the consumed part, although the meat amounts differ (world: 77.4 Mt lost or wasted, ≈ 258 Mt consumed). Both marks now share one meat scale, so the longer mark is the larger amount. They stay marks, not a share of the food bar: that share is not reported, and the meat numbers are other models and years. Same treatment for Europe and Germany.
+
 ## 2026-12-13
 
 ### Changed (fonts are self-hosted)

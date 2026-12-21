@@ -1,6 +1,7 @@
 /* GiGi Ventures — glance.js
    Renders the data-driven blocks from assets/data/*.js:
      [data-levers]     → levers.html  The total system: consumed vs wasted per region, and what each lever can reach
+     [data-approx]     → vegan.html  top · two world gaps, with our approximation
      [data-totals]     → vegan.html  A · total food (eaten + wasted) per level, A.1 waste | A.2 consumption, the meat directly under each
      [data-waste]      → vegan.html  B · ONE section, one switch (weight | animal lives): the chain, the gaps, the foldable drill-downs
      [data-consumption]→ vegan.html  C · what the eaten meat is made of, Europe from supply to plate
@@ -126,7 +127,7 @@
 
   /* ---------- A number with its unit: the digits big, the unit small and tight against them — one cluster, never split across lines ---------- */
   const numUnit = (text) => {
-    const m = /^([≈≥≤<>~]\s*)?(\d[\d.,]*)(?:\s*(\S.*))?$/.exec(String(text).trim());
+    const m = /^([≈≥≤<>~]\s*)?(\d[\d.,]*(?:\s*[–-]\s*\d[\d.,]*)?)(?:\s*(\S.*))?$/.exec(String(text).trim());
     if (!m) return document.createTextNode(text);
     const wrap = el('span', 'nv');
     if (m[1]) wrap.appendChild(el('span', 'nv__pre', `${m[1].trim()}\u00a0`));
@@ -262,8 +263,9 @@
     const ui = d.ui;
     const sum = b.segs.reduce((t, s) => t + s.v, 0);
     const at = b.segs.filter((s) => s.at).reduce((t, s) => t + s.v, 0);
-    const box = el('div', 'cbar cbar--waste');
+    const box = el('div', `cbar cbar--waste${b.id === 'mass-europe' ? ' is-meat' : ''}`);
     box.dataset.bar = b.id;
+    const foodGeo = /^food-(world|europe|germany)$/.exec(b.id);
 
     const head = el('div', 'cbar__head');
     const name = el('p', 'cbar__name');
@@ -276,6 +278,8 @@
     head.append(name, total, share);
 
     const track = hidden(el('div', 'cbar__track'));
+    if (foodGeo) { track.dataset.geo = foodGeo[1]; track.dataset.measure = 'foodWaste'; }
+    if (b.id === 'mass-europe') { track.dataset.geo = 'europe'; track.dataset.measure = 'meatWaste'; }
     b.segs.forEach((s) => {
       const seg = el('span', `cseg ${segClass(s)}`);
       seg.style.setProperty('--v', s.v);
@@ -319,7 +323,7 @@
 
   // Meat per person on one shared scale: a card with the bar in it.
   const personCard = (b, max, d, fn, used) => {
-    const card = el('div', 'dval dval--sourced dval--mini ttile tpp');
+    const card = el('div', 'dval dval--sourced dval--mini ttile tpp is-meat');
     if (b.id) card.id = b.id;
     const track = hidden(el('div', 'cbar__track'));
     const a = el('span', 'cseg cseg--home');
@@ -342,7 +346,7 @@
   };
 
   // The compact version of the chain for all food: before the plate | at consumption (the five stages stay in B).
-  const stageBar = (spec, d) => {
+  const stageBar = (spec, d, geo) => {
     const cb = d.chain.bars.find((x) => x.id === spec.chain);
     const sum = (f) => cb.segs.filter(f).reduce((t, s) => t + s.v, 0);
     const at = sum((s) => s.at);
@@ -350,6 +354,7 @@
     const dg = (v) => fmt(v, v >= 100 ? 0 : 1);
     const wrap = el('div', 'tbar tbar--stage');
     const track = hidden(el('div', 'cbar__track'));
+    if (geo) { track.dataset.geo = geo; track.dataset.measure = 'foodWaste'; }
     [['cseg--before', before], ['cseg--home', at]].forEach(([c, v]) => {
       const seg = el('span', `cseg ${c}`);
       seg.style.setProperty('--v', v);
@@ -373,7 +378,7 @@
 
   // The germany species mix, small, right under the number it explains (4.6 Mt · 54.9 kg per person)
   const speciesInline = (S, d, fn, used) => {
-    const box = el('div', 'cbar tsp tsp--inline');
+    const box = el('div', 'cbar tsp tsp--inline is-meat');
     box.appendChild(el('p', 'tsp__title', S.title));
     const total = S.segs.reduce((t, s) => t + s.v, 0);
     const cls = ['cseg--home', 'cseg--service', 'cseg--before', 'cseg--rest'];
@@ -443,7 +448,7 @@
   };
 
   // The split of a total on one bar: wasted (A.1) on the LEFT, consumed (A.2) on the RIGHT — the order of the columns below.
-  const splitBar = (f, d) => {
+  const splitBar = (f, d, rel) => {
     const bar = el('div', 'tsplitbar');
     const parts = f.split ? f.split.parts : [{ role: 'wasted', v: 50, name: 'wasted — A.1' }, { role: 'consumed', v: 50, name: 'consumed — A.2' }];
     // the key first, the bar last: the dashed connectors start right under the bar
@@ -459,7 +464,8 @@
       bar.appendChild(el('p', 'tbar__sub', d.totals.unknownSplit));
     }
     if (f.inset) {
-      // the meat inside each part: a marker in the bar, its numbers in words (not to scale)
+      // the meat inside each part: a marker in the bar. The two marks share one meat scale;
+      // they are not a share of the food bar (that share is not reported, and the models differ).
       const ul = list('tinset');
       ['wasted', 'consumed'].forEach((role) => {
         if (!f.inset[role]) return;
@@ -472,10 +478,18 @@
     const track = el('div', 'cbar__track');
     track.setAttribute('role', 'img');
     track.setAttribute('aria-label', f.split ? parts.map((p) => `${p.name} ${p.text}`).join(', ') : d.totals.unknownSplit);
+    if (rel) { track.dataset.geo = rel.geo; track.dataset.measure = rel.measure; }
+    if (rel && (rel.measure === 'meat' || rel.measure === 'meatWaste')) track.classList.add('is-meat');
+    const meatMax = f.inset ? Math.max(0, ...['wasted', 'consumed'].map((role) => (f.inset[role] && f.inset[role].mt) || 0)) : 0;
     parts.forEach((p) => {
       const seg = el('span', `cseg ${f.split ? `cseg--${p.role}${f.split.est ? ' cseg--est' : ''}` : 'cseg--unknown'}`);
       seg.style.setProperty('--v', p.v);
-      if (f.inset && f.inset[p.role]) seg.appendChild(hidden(el('span', 'cseg__meat')));
+      if (f.inset && f.inset[p.role]) {
+        const mark = hidden(el('span', 'cseg__meat'));
+        const mt = f.inset[p.role].mt;
+        if (mt > 0 && meatMax > 0) mark.style.setProperty('--share', String(mt / meatMax));
+        seg.appendChild(mark);
+      }
       track.appendChild(seg);
     });
     bar.appendChild(track);
@@ -490,6 +504,7 @@
     const to = [24.5, 75.5];                  // middle of column A.1, middle of column A.2
     const wrap = el('div', `tlink${split ? '' : ' tlink--unknown'}`);
     wrap.setAttribute('aria-hidden', 'true');
+    wrap.dataset.wasted = String(w);
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('viewBox', '0 0 100 20');
     svg.setAttribute('preserveAspectRatio', 'none');
@@ -507,17 +522,127 @@
     return wrap;
   };
 
+  // The funnel starts at the middle of each part of the bar above it, so a shortened bar moves the lines with it.
+  const placeFunnel = (wrap) => {
+    const food = wrap.previousElementSibling;
+    const track = food && food.querySelector('.tsplitbar .cbar__track');
+    const host = wrap.parentElement;
+    const svg = wrap.querySelector('svg');
+    if (!track || !host || !svg) return;
+    const hw = host.getBoundingClientRect().width || 1;
+    const barW = (track.getBoundingClientRect().width / hw) * 100;
+    const w = Number(wrap.dataset.wasted || 50);
+    const from = [(barW * w) / 200, (barW * (w + (100 - w) / 2)) / 100];
+    const to = [24.5, 75.5];
+    [...svg.querySelectorAll('path')].forEach((p, i) => {
+      p.setAttribute('d', from[i] === to[i] ? `M${from[i]} 0 V20` : `M${from[i]} 0 V9 H${to[i]} V20`);
+    });
+  };
+  const placeFunnels = () => document.querySelectorAll('.tlink').forEach(placeFunnel);
+
   // A total: the number, the check, and the split on one bar.
-  const totalStrip = (head, f, d, fn, used, hid) => {
+  const totalStrip = (head, f, d, fn, used, hid, rel) => {
     const box = el('div', 'tfood');
     box.setAttribute('role', 'group');
     box.setAttribute('aria-labelledby', hid);
     box.appendChild(cellHead(head, hid));
     const main = el('div', 'tfood__main');
     main.append(tile(f.tile, d, fn, used), checkBox(f.check, d, fn, used));
-    box.append(main, splitBar(f, d));
+    box.append(main, splitBar(f, d, rel));
     return box;
   };
+
+  // Relation: one level is the size. Bars on the levels after it shrink to that level’s matching total.
+  const GEO_ORDER = ['world', 'europe', 'germany'];
+  let relationGeo = null;
+  let relationScales = {};
+  let relationNames = {};
+
+  const relButton = (geo, name) => {
+    const b = el('button', 'trel', 'Relation');
+    b.type = 'button';
+    b.dataset.relGeo = geo;
+    b.setAttribute('aria-pressed', 'false');
+    b.setAttribute('aria-label', `Draw the bars after ${name} relative to ${name}`);
+    b.dataset.relName = name;
+    return b;
+  };
+
+  const relNote = (geo) => {
+    const p = el('p', 'trel__note', 'Bars after this level are drawn to this level’s size. A shorter bar is smaller, not a share: the levels use different scopes and years.');
+    p.dataset.relGeo = geo;
+    p.hidden = true;
+    return p;
+  };
+
+  const applyRelation = () => {
+    const refIdx = relationGeo ? GEO_ORDER.indexOf(relationGeo) : -1;
+    document.querySelectorAll('.cbar__track[data-measure]').forEach((track) => {
+      const geo = track.dataset.geo;
+      const measure = track.dataset.measure;
+      const idx = GEO_ORDER.indexOf(geo);
+      let pct = 100;
+      let label = '';
+      if (relationGeo && idx > refIdx) {
+        const mine = relationScales[geo] && relationScales[geo][measure];
+        const ref = relationScales[relationGeo] && relationScales[relationGeo][measure];
+        if (mine > 0 && ref > 0) {
+          pct = Math.min(100, (mine / ref) * 100);
+          const shown = pct < 10 ? pct.toFixed(1) : String(Math.round(pct));
+          const say = window.GIGI_I18N ? window.GIGI_I18N.t : (s) => s;
+          label = say('{pct}% of {name}', { pct: shown, name: say(relationNames[relationGeo]) });
+        }
+      }
+      track.style.width = pct < 100 ? `${pct}%` : '';
+      let cap = track.nextElementSibling;
+      if (!cap || !cap.classList.contains('trel__pct')) {
+        cap = el('p', 'trel__pct');
+        track.after(cap);
+      }
+      cap.hidden = !label;
+      cap.textContent = label;
+    });
+    document.querySelectorAll('.trel').forEach((btn) => {
+      const on = btn.dataset.relGeo === relationGeo;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.classList.toggle('is-on', on);
+    });
+    document.querySelectorAll('.trel__note').forEach((note) => { note.hidden = note.dataset.relGeo !== relationGeo; });
+    requestAnimationFrame(() => {
+      fitMeatMarks();
+      placeFunnels();
+      document.querySelectorAll('.tlevel').forEach((card) => {
+        card.querySelectorAll('.tlinks').forEach((svg) => svg.remove());
+        placeLinks(card);
+      });
+    });
+  };
+
+  // Fleisch-drin marks follow the bar: the longer mark is the larger meat amount, and both shrink with the bar.
+  const fitMeatMarks = () => {
+    document.querySelectorAll('.tsplitbar .cbar__track').forEach((track) => {
+      const marks = [...track.querySelectorAll('.cseg__meat')];
+      if (!marks.length) return;
+      const len = Math.min(40, Math.max(8, track.clientWidth * 0.04));
+      const fits = marks.every((mark) => {
+        const share = Number(mark.style.getPropertyValue('--share') || 1);
+        return share * len <= mark.parentElement.clientWidth - 10;
+      });
+      marks.forEach((mark) => {
+        const share = Number(mark.style.getPropertyValue('--share') || 1);
+        mark.hidden = !fits;
+        mark.style.width = fits ? `${share * len}px` : '';
+      });
+    });
+  };
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest && e.target.closest('.trel');
+    if (!btn) return;
+    relationGeo = relationGeo === btn.dataset.relGeo ? null : btn.dataset.relGeo;
+    applyRelation();
+  });
+  window.addEventListener('resize', () => { fitMeatMarks(); placeFunnels(); });
 
   const column = (key, geo, label, rows) => {
     const col = el('div', `tcol tcol--${key}`);
@@ -588,6 +713,21 @@
     window.addEventListener('load', place);
   };
 
+  // Two world gaps, approximated: our scenario for meat tonnes at consumption, and the older published share of meat in food loss and waste.
+  const approx = (root, d) => {
+    const A = d.approx;
+    if (!A) return;
+    const fn = footnotes(d.sources);
+    const used = [];
+    const wrap = el('div', 'approx');
+    const grid = el('div', 'approx__grid');
+    A.boxes.forEach((b) => grid.appendChild(valueBox(b, d.ui, fn, used)));
+    wrap.append(grid);
+    if (A.foot) wrap.appendChild(el('p', 'approx__foot', A.foot));
+    wrap.appendChild(fn.summary(d.ui.sources, used));
+    root.replaceChildren(wrap);
+  };
+
   const totals = (root, d) => {
     const T = d.totals;
     const fn = footnotes(d.sources);
@@ -601,6 +741,10 @@
       card.setAttribute('aria-labelledby', hid);
       const h = el('h3', 'tlevel__name', geo);
       h.id = hid;
+      const head = el('div', 'tlevel__head');
+      head.append(h, relButton(lv.geo, geo));
+      relationScales[lv.geo] = lv.scale || {};
+      relationNames[lv.geo] = geo;
 
       // block 1 — all food: the total, its split, the two parts (A.1 | A.2)
       const duo1 = el('div', 'tduo2 tduo2--food');
@@ -609,7 +753,7 @@
         const hidc = `tcol-${key}-${lv.geo}`;
         const base = el('div', 'tbase');
         base.appendChild(tile(part.tile, d, fn, used));
-        if (part.bar) base.appendChild(stageBar(part.bar, d));
+        if (part.bar) base.appendChild(stageBar(part.bar, d, lv.geo));
         const col = column(key, geo, head.title, [cellHead(head, hidc), base]);
         col.setAttribute('aria-labelledby', hidc);
         col.removeAttribute('aria-label');
@@ -625,11 +769,12 @@
       });
 
       card.append(
-        h,
-        totalStrip(T.heads.food, lv.food, d, fn, used, `tfood-${lv.geo}`),
+        head,
+        relNote(lv.geo),
+        totalStrip(T.heads.food, lv.food, d, fn, used, `tfood-${lv.geo}`, { geo: lv.geo, measure: 'food' }),
         funnel(lv.food.split),
         duo1,
-        totalStrip(T.heads.meat, lv.meat, d, fn, used, `tmeat-${lv.geo}`),
+        totalStrip(T.heads.meat, lv.meat, d, fn, used, `tmeat-${lv.geo}`, { geo: lv.geo, measure: 'meat' }),
         funnel(lv.meat.split),
         duo2,
       );
@@ -639,6 +784,9 @@
     if (T.foot) wrap.appendChild(el('p', 'tfoot', T.foot));
     root.replaceChildren(wrap, fn.summary(d.ui.sources, used));
     wrap.querySelectorAll('.tlevel').forEach(placeLinks);
+    fitMeatMarks();
+    placeFunnels();
+    applyRelation();
   };
 
   /* ---------- Two levers (vegan.html) ---------- */
@@ -1025,7 +1173,9 @@
     const li = el('li', `wrow wrow--${v.dd}`);
     li.id = `waste-${v.id}-${r.geo}`;
     const g = d.geos.find((x) => x.id === r.geo);
-    li.appendChild(el('h3', 'wrow__name', g.name));
+    const rowHead = el('div', 'wrow__head');
+    rowHead.append(el('h3', 'wrow__name', g.name), relButton(r.geo, g.name));
+    li.append(rowHead, relNote(r.geo));
     const items = el('div', 'wrow__items');
     r.items.forEach((it) => {
       if (it.bar) items.appendChild(chainBar(d.chain.bars.find((b) => b.id === it.bar), d, fn, used));
@@ -1098,6 +1248,7 @@
 
     wrap.append(assumptionsBox(d), warningBox(d.warning, 'gwarn-title', '≠', fn, used), fn.summary(d.ui.sources, used));
     root.replaceChildren(wrap);
+    applyRelation();
   };
 
   /* ---------- C · Consumption (vegan.html) ---------- */
@@ -1233,6 +1384,7 @@
     const d = [DATA.projection, DATA.vegan].find((x) => x && x.levers);
     if (d) levers(root, d);
   });
+  run('[data-approx]', 'vegan', approx);
   run('[data-totals]', 'vegan', totals);
   run('[data-waste]', 'vegan', waste);
   run('[data-consumption]', 'vegan', consumption);

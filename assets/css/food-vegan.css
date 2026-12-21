@@ -1044,6 +1044,12 @@
 
 .dash { display: grid; gap: 20px; }
 
+/* Top of GiGi Vegan: two world gaps, with our approximation */
+.approx { display: grid; gap: 12px; }
+.approx__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 800px) { .approx__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.approx__foot { max-width: 80ch; margin: 0; font-size: .9rem; line-height: 1.5; color: var(--text-2); }
+
 /* Badge: A · A.1 · A.2 */
 .dbadge {
   display: inline-grid;
@@ -1618,6 +1624,25 @@ a.ddchip:hover { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--dd); }
   background: var(--paper-2);
 }
 .tlevel__name { font-size: clamp(1.3rem, 2.4vw, 1.8rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.tlevel__head,
+.wrow__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.trel {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.trel.is-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.trel:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.trel__note,
+.trel__pct { margin: 0; font-size: .78rem; line-height: 1.4; color: var(--text-2); }
+.trel__pct { font-family: var(--f-mono); font-size: .68rem; }
 .tfoot { max-width: 100ch; margin: 6px 0 0; font-size: .86rem; line-height: 1.5; color: var(--text-2); }
 
 /* A total: the number and the check side by side, then its split on one bar as wide as the two columns below */
@@ -1825,17 +1850,20 @@ a.ddchip:hover { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--dd); }
 .tknown { max-width: 420px; }
 .dblock__title .mtag { margin-left: 6px; vertical-align: 4px; }
 
-/* The meat inside the wasted and the consumed part of the food bar: a white-hatched marker, not to scale */
+/* The meat inside the wasted and the consumed part of the food bar: a hatched marker.
+   --share is this meat amount over the larger of the two, so both marks use one meat scale.
+   The length is a marker length, not a share of the food segment. */
 .cseg__meat {
   position: absolute;
-  left: 6px;
+  left: 4px;
   bottom: 3px;
-  width: min(42%, 64px);
-  height: 8px;
+  width: calc(var(--share, 1) * 40px);
+  height: 7px;
   border: 1.5px solid #ffffff;
   border-radius: 3px;
   background: repeating-linear-gradient(135deg, #ffffff 0 2px, transparent 2px 4px);
 }
+.cseg__meat[hidden] { display: none; }
 .cseg--unknown .cseg__meat { border-color: var(--ink); background: repeating-linear-gradient(135deg, var(--ink) 0 2px, transparent 2px 4px); }
 .tinset { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; font-size: .8rem; color: var(--text-2); }
 .tinset__item { display: flex; align-items: center; gap: 8px; }
@@ -2037,6 +2065,21 @@ a.ddchip:hover { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--dd); }
 .tlinks__edge--consumed { stroke: var(--consumed); }
 .tlinks__dot--wasted { fill: var(--waste); }
 .tlinks__dot--consumed { fill: var(--consumed); }
+
+/* Meat is hatched wherever it appears: bars, swatches, species, per person. Food bars stay solid. */
+.is-meat .cseg,
+.is-meat .cswatch,
+[data-bar="mass-europe"] .cseg,
+[data-bar="mass-europe"] .cswatch {
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, .42) 0 2px, transparent 2px 4px);
+}
+[aria-labelledby^="tmeat-"],
+.tmeat,
+[data-bar="mass-europe"] {
+  background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--ink) 7%, transparent) 0 1px, transparent 1px 7px);
+}
+[aria-labelledby^="tmeat-"] .cbar__track,
+.is-meat.cbar__track { height: 16px; }
 
 /* ---- Totals: the meat bar (and its key swatches) wear the same stripe skin as the meat boxes under it ---- */
 [aria-labelledby^="tmeat-"] .cseg--wasted:not(.cseg--est) {
