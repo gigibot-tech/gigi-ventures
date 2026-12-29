@@ -7,6 +7,7 @@
 .topic--food { --accent: var(--p-food); --accent-soft: #f9d6c6; }
 .topic--vegan { --accent: var(--p-vegan); --accent-soft: #d3e5d7; }
 .topic--job { --accent: var(--p-job); --accent-soft: #eadccd; }
+.topic--ai { --accent: var(--p-ai); --accent-soft: #f3c6dc; }
 
 /* ---------- Sub-page hero ---------- */
 .subhero {

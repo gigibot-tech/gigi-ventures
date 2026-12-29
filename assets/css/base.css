@@ -530,6 +530,7 @@ table { border-collapse: collapse; }
 .sub-switch a[data-p="food"][aria-current] { background: var(--p-food); color: #0c0e12; }
 .sub-switch a[data-p="vegan"][aria-current] { background: var(--p-vegan); color: #ffffff; }
 .sub-switch a[data-p="job"][aria-current] { background: var(--p-job); color: #ffffff; }
+.sub-switch a[data-p="ai"][aria-current] { background: var(--p-ai); color: #ffffff; }
 @media (min-width: 720px) {
   .sub-switch { display: inline-flex; }
 }
