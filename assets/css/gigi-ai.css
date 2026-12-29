@@ -2,6 +2,10 @@
    GiGi Ventures — gigi-ai.css
    GiGi AI research & project timeline (gigi-ai.html).
    Reuses topic / subhero / ladder tokens from food-vegan.css.
+
+   Contrast rule: accent colours (magenta / ultramarine) only on thin rules,
+   dots and small tag borders — not on large numbers or body copy.
+   Numbers and text sit in near-black ink on cream (or white on solid ink fills).
    ========================================================================== */
 
 .topic--ai {
@@ -34,6 +38,7 @@
   letter-spacing: -.03em;
   line-height: 1.1;
   max-width: 28ch;
+  color: var(--ink);
 }
 .ai-focus__lead {
   max-width: 62ch;
@@ -56,16 +61,18 @@
   background: var(--card);
   font-size: .82rem;
   font-weight: 600;
+  color: var(--ink);
 }
 .ai-track::before {
   content: "";
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--c);
+  background: var(--c, var(--ink));
+  flex-shrink: 0;
 }
-.ai-track--learn { --c: var(--track-learn); border-color: color-mix(in srgb, var(--track-learn) 45%, var(--line-strong)); }
-.ai-track--reliab { --c: var(--track-reliab); border-color: color-mix(in srgb, var(--track-reliab) 45%, var(--line-strong)); }
+.ai-track--learn { --c: var(--track-learn); border-color: color-mix(in srgb, var(--track-learn) 55%, var(--line-strong)); }
+.ai-track--reliab { --c: var(--track-reliab); border-color: color-mix(in srgb, var(--track-reliab) 55%, var(--line-strong)); }
 .ai-track--focus {
   border-color: var(--ink);
   background: var(--ink);
@@ -106,16 +113,20 @@
   --rule: var(--ink);
   position: relative;
   display: grid;
-  gap: 10px;
-  padding: 28px 0 34px;
-  border-top: 2.5px solid var(--rule);
+  gap: 12px;
+  /* Clear gap under the coloured top rule so text never sits on it */
+  padding: 32px 0 36px;
+  border-top: 3px solid var(--rule);
 }
 .ai-node--learn { --rule: var(--track-learn); }
 .ai-node--reliab { --rule: var(--track-reliab); }
 .ai-node--both {
-  border-image: linear-gradient(90deg, var(--track-learn) 0 48%, var(--track-reliab) 52% 100%) 1;
-  border-top-width: 3px;
-  border-top-style: solid;
+  /* Two thin accent segments — not a border-image (that fights radius / layout) */
+  border-top-color: transparent;
+  background-image: linear-gradient(90deg, var(--track-learn) 0 48%, transparent 48% 52%, var(--track-reliab) 52% 100%);
+  background-size: 100% 3px;
+  background-repeat: no-repeat;
+  background-position: top left;
 }
 .ai-node__meta {
   display: flex;
@@ -129,14 +140,6 @@
   line-height: .9;
   letter-spacing: -.05em;
   color: var(--ink);
-}
-.ai-node--learn .ai-node__num { color: var(--track-learn); }
-.ai-node--reliab .ai-node__num { color: var(--track-reliab); }
-.ai-node--both .ai-node__num {
-  background: linear-gradient(105deg, var(--track-learn), var(--track-reliab));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 .ai-node__when {
   font-family: var(--f-mono);
@@ -152,6 +155,9 @@
   margin-left: auto;
 }
 .ai-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   padding: 5px 11px;
   border-radius: 12px;
   border: 1px solid var(--line-strong);
@@ -159,6 +165,7 @@
   font-size: .78rem;
   font-weight: 600;
   line-height: 1.2;
+  color: var(--ink);
 }
 .ai-chip--filled {
   border-color: var(--ink);
@@ -169,20 +176,31 @@
   border-style: dashed;
   color: var(--text-2);
 }
+/* Accent only as a tiny mark / border edge — label text stays ink */
 .ai-chip--learn {
-  border-color: color-mix(in srgb, var(--track-learn) 50%, var(--line-strong));
-  color: color-mix(in srgb, var(--track-learn) 70%, var(--ink));
+  border-color: color-mix(in srgb, var(--track-learn) 55%, var(--line-strong));
 }
+.ai-chip--learn::before,
+.ai-chip--reliab::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--chip-dot, var(--ink));
+}
+.ai-chip--learn::before { --chip-dot: var(--track-learn); }
 .ai-chip--reliab {
-  border-color: color-mix(in srgb, var(--track-reliab) 50%, var(--line-strong));
-  color: color-mix(in srgb, var(--track-reliab) 65%, var(--ink));
+  border-color: color-mix(in srgb, var(--track-reliab) 55%, var(--line-strong));
 }
+.ai-chip--reliab::before { --chip-dot: var(--track-reliab); }
 .ai-node__title {
   font-size: clamp(1.35rem, 2.6vw, 1.85rem);
   font-weight: 800;
   letter-spacing: -.025em;
   line-height: 1.15;
   max-width: 28ch;
+  color: var(--ink);
 }
 .ai-node__body {
   max-width: 68ch;
@@ -212,6 +230,9 @@
   border-radius: 50%;
   background: var(--rule, var(--ink));
 }
+.ai-node--both .ai-node__points li::before {
+  background: var(--ink);
+}
 
 /* Lead-in node */
 .ai-node--lead {
@@ -219,44 +240,52 @@
   background:
     radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--p-ai) 8%, transparent), transparent 55%);
 }
-.ai-node--lead .ai-node__num { color: var(--text-3); font-size: clamp(1.8rem, 3.5vw, 2.4rem); }
+.ai-node--lead .ai-node__num {
+  color: var(--ink);
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+}
 
-/* December highlight */
-.ai-node--dec {
+/* December highlight — full content width */
+.ai-node--dec,
+.ai-node--dec.ai-node--both {
   margin-top: 12px;
-  padding: clamp(28px, 4vw, 44px);
+  padding: clamp(24px, 3.2vw, 36px);
   border: 2.5px solid var(--ink);
+  border-top: 2.5px solid var(--ink);
   border-radius: var(--r-l);
+  /* Card frame only — no dual-track strip (avoids colour under text) */
   background:
-    radial-gradient(ellipse at 8% 0%, color-mix(in srgb, var(--p-ai) 22%, transparent), transparent 50%),
-    radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--blue) 18%, transparent), transparent 48%),
+    radial-gradient(ellipse at 8% 0%, color-mix(in srgb, var(--p-ai) 16%, transparent), transparent 50%),
+    radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--blue) 12%, transparent), transparent 48%),
     var(--card);
+  background-size: auto;
+  background-position: 0 0;
+  background-repeat: no-repeat;
   box-shadow: 0 18px 40px rgba(12, 14, 18, .06);
   animation: ai-focus-glow 4.5s var(--ease) infinite alternate;
 }
-.ai-node--dec .ai-node__num {
-  background: linear-gradient(105deg, var(--track-learn), var(--track-reliab));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+.ai-node--dec .ai-node__num { color: var(--ink); }
 .ai-node--dec .ai-node__title {
-  max-width: 34ch;
+  max-width: none;
   font-size: clamp(1.7rem, 3.4vw, 2.45rem);
 }
+.ai-node--dec .ai-node__body { max-width: none; }
 .ai-reports {
   display: grid;
   gap: 16px;
-  margin-top: 18px;
+  margin-top: 8px;
+  width: 100%;
 }
 .ai-report {
   display: grid;
   gap: 10px;
+  align-content: start;
   padding: 20px 18px;
   border: 1.5px solid var(--line-strong);
   border-radius: var(--r-m);
   background: color-mix(in srgb, var(--paper) 70%, var(--card));
   border-top: 3px solid var(--c);
+  min-width: 0;
 }
 .ai-report--learn { --c: var(--track-learn); }
 .ai-report--reliab { --c: var(--track-reliab); }
@@ -272,6 +301,7 @@
   font-weight: 800;
   letter-spacing: -.02em;
   line-height: 1.2;
+  color: var(--ink);
 }
 .ai-report__body { color: var(--text-2); font-size: .95rem; }
 .ai-report__figs {
@@ -284,30 +314,31 @@
   grid-template-columns: auto 1fr;
   gap: 10px 14px;
   align-items: baseline;
-  padding: 10px 12px;
+  padding: 10px 12px 10px 14px;
   border-radius: 10px;
   background: var(--card);
   border: 1px solid var(--line);
+  border-left: 3px solid var(--c, var(--ink));
 }
 .ai-fig__n {
   font-family: var(--f-mono);
   font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: -.02em;
-  color: var(--c, var(--ink));
+  color: var(--ink);
   white-space: nowrap;
 }
 .ai-fig__t { font-size: .82rem; color: var(--text-2); line-height: 1.35; }
 .ai-bridge {
-  margin-top: 8px;
+  margin-top: 4px;
   padding: 16px 18px;
   border-left: 4px solid var(--ink);
   background: color-mix(in srgb, var(--ink) 4%, transparent);
   font-size: 1.02rem;
   color: var(--text);
-  max-width: 72ch;
+  max-width: none;
 }
-.ai-bridge strong { font-weight: 800; }
+.ai-bridge strong { font-weight: 800; color: var(--ink); }
 
 @keyframes ai-focus-glow {
   from { box-shadow: 0 18px 40px rgba(12, 14, 18, .05); }
@@ -318,33 +349,66 @@
   .ai-node--dec { animation: none; }
 }
 
+@media (min-width: 700px) {
+  .ai-report__figs { grid-template-columns: 1fr 1fr; }
+  .ai-report--learn .ai-report__figs { grid-template-columns: 1fr; }
+}
+
 @media (min-width: 900px) {
-  .ai-node {
+  /* Regular months: ladder number column */
+  .ai-node:not(.ai-node--dec) {
     grid-template-columns: 140px minmax(0, 1fr);
     column-gap: 28px;
     align-items: start;
   }
-  .ai-node__meta {
+  .ai-node:not(.ai-node--dec) .ai-node__meta {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: 140px minmax(0, 1fr) auto;
     align-items: center;
     gap: 12px 28px;
   }
-  .ai-node__num { grid-column: 1; }
-  .ai-node__when { grid-column: 2; }
-  .ai-node__tags { grid-column: 3; margin-left: 0; }
-  .ai-node__title,
-  .ai-node__body,
-  .ai-node__points,
-  .ai-reports,
-  .ai-bridge {
+  .ai-node:not(.ai-node--dec) .ai-node__num { grid-column: 1; }
+  .ai-node:not(.ai-node--dec) .ai-node__when { grid-column: 2; }
+  .ai-node:not(.ai-node--dec) .ai-node__tags { grid-column: 3; margin-left: 0; }
+  .ai-node:not(.ai-node--dec) .ai-node__title,
+  .ai-node:not(.ai-node--dec) .ai-node__body,
+  .ai-node:not(.ai-node--dec) .ai-node__points {
     grid-column: 2 / -1;
   }
+
+  /* December: full-width highlight — no empty number gutter */
   .ai-node--dec {
-    grid-template-columns: 140px minmax(0, 1fr);
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
-  .ai-reports { grid-template-columns: 1fr 1fr; }
+  .ai-node--dec .ai-node__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+  }
+  .ai-node--dec .ai-node__num {
+    font-size: clamp(2.8rem, 4vw, 3.6rem);
+  }
+  .ai-node--dec .ai-node__when { flex: 1 1 auto; }
+  .ai-node--dec .ai-node__tags { margin-left: 0; }
+  .ai-node--dec .ai-node__title,
+  .ai-node--dec .ai-node__body,
+  .ai-node--dec .ai-reports,
+  .ai-node--dec .ai-bridge {
+    grid-column: 1;
+    max-width: none;
+  }
+  .ai-reports { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .ai-report__figs { grid-template-columns: 1fr; }
+  .ai-report--reliab .ai-report__figs { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 1100px) {
+  .ai-report { padding: 24px 22px; }
+  .ai-fig { padding: 12px 14px 12px 16px; }
+  .ai-fig__n { font-size: 1.12rem; }
 }
 
 /* Hero art: device + orbit hint */

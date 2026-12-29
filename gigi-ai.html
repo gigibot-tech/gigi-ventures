@@ -383,15 +383,15 @@
                 <h4 class="ai-report__title">Self-improving models from real user corrections</h4>
                 <p class="ai-report__body">Lineage from 2019 chatbot continual learning through free-text feedback taxonomies, ILF, DPO and WildFeedback. Models can improve from naturally occurring corrections — especially when feedback becomes preference pairs or token-level training signals — but noisy follow-ups are not automatic ground truth.</p>
                 <div class="ai-report__figs">
-                  <div class="ai-fig" style="--c: var(--p-ai)">
+                  <div class="ai-fig">
                     <span class="ai-fig__n">24.3% → 34.9%</span>
                     <span class="ai-fig__t">Phi-3 AlpacaEval-2 win rate after WildFeedback-style SFT+DPO with GPT-4 positives (length-controlled); Arena-Hard 15.4% → 32.4%.</span>
                   </div>
-                  <div class="ai-fig" style="--c: var(--p-ai)">
+                  <div class="ai-fig">
                     <span class="ai-fig__n">37.9% → 46.1%</span>
                     <span class="ai-fig__t">Qwen3-4B on AlpacaEval 2.0 after SDPO (ETH Zürich line); ~14,000 real dialogues → ~50,000 interaction triples.</span>
                   </div>
-                  <div class="ai-fig" style="--c: var(--p-ai)">
+                  <div class="ai-fig">
                     <span class="ai-fig__n">6.86 vs 6.19</span>
                     <span class="ai-fig__t">Vicuna-7B MT-Bench after feedback-based SFT vs random regenerations — yet WildBench fell (23.38 vs 28.74): feedback can add demands the original prompt never had.</span>
                   </div>
@@ -404,19 +404,19 @@
                 <h4 class="ai-report__title">Model vs system vs automation vs operations</h4>
                 <p class="ai-report__body">Near-perfect scores usually come from strong models plus checkable tasks, deterministic constraints, verification, retrieval, test-time compute and sometimes a human gate — not from corrections alone. Do not equate model accuracy with end-to-end operational reliability.</p>
                 <div class="ai-report__figs">
-                  <div class="ai-fig" style="--c: var(--blue)">
+                  <div class="ai-fig">
                     <span class="ai-fig__n">93% → 100%</span>
                     <span class="ai-fig__t">Complex JSON schema compliance: model alone vs model + constrained decoding (format guarantee; content can still be wrong).</span>
                   </div>
-                  <div class="ai-fig" style="--c: var(--blue)">
+                  <div class="ai-fig">
                     <span class="ai-fig__n">95.36% → 99.16%</span>
                     <span class="ai-fig__t">DocVQA with structured grounding and prompting (5,286/5,331 on a validation split — vendor report, not production proof).</span>
                   </div>
-                  <div class="ai-fig" style="--c: var(--blue)">
+                  <div class="ai-fig">
                     <span class="ai-fig__n">91.0% · 99.2% PPV</span>
                     <span class="ai-fig__t">Prospective AI+human extraction in live systematic reviews (9,341 data elements, 63 studies): high precision ≠ complete accuracy.</span>
                   </div>
-                  <div class="ai-fig" style="--c: var(--blue)">
+                  <div class="ai-fig">
                     <span class="ai-fig__n">0.99¹⁰ ≈ 90.4%</span>
                     <span class="ai-fig__t">Toy chain math: ten independent 99% steps → ~90% end-to-end — why agent reliability needs measurement, not a single benchmark headline.</span>
                   </div>

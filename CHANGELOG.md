@@ -5,6 +5,9 @@ The site is plain HTML/CSS/JS with no build step, so there are no version number
 
 ## 2026-12-29
 
+### Changed (GiGi AI timeline: December width + contrast)
+- December highlight uses the full content width (two research tracks side by side, no empty number gutter). Month numbers, figures and body copy are near-black ink on cream; magenta/ultramarine stay on thin rules, dots and small tag marks only (WCAG AA).
+
 ### Added (GiGi AI research & project timeline)
 - New page `gigi-ai.html`: month-by-month 2026 timeline (plus a short before-2026 lead-in) for owner AI projects that feed GiGi AI — Gigolingo on-device chain, TextReg Loop, Task Assistant, DualXDA/UQLab uncertainty work, DPO thesis line, distillation, and a December highlight summarising two research reports (learning from real user corrections; 95–100% reliability as model vs system vs automation vs operations). Magenta `#d0438f` and ultramarine `#2340ff` tracks; ladder-style steps; approximate dates labelled. Linked from the concept page’s GiGi AI section and footer. Styles in `assets/css/gigi-ai.css`; German dictionary `assets/i18n/de.gigi-ai.js`.
 
